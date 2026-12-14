@@ -1,0 +1,28 @@
+pattern,action,reason
+.gitignore,exclude,git settings; not needed outside git
+.gitattributes,exclude,git settings; not needed outside git
+README.md,include,overview and instructions
+LICENSE,include,GPL-3.0 licence of the code (D52)
+CITATION.cff,include,how to cite the code and the article
+DEPENDENCIES.md,include,MATLAB products the code needs (written by NEC_release.m)
+docs/*.md,include,decisions and work items cited in the code (D53)
+NEC_*.m,include,entry points
+necPaths.m,include,path set-up
+runPEGStationMetrics.m,include,tau-grid script of rows 4 and 19; kept until the runner replaces it (row 46)
+config/*,include,settings; experiment table; numbers registry; release rules
+registry/*,include,the frozen numbers registry: values and LaTeX macros of the manuscript (row 56)
+pipeline/*.m,include,code
+network/*.m,include,code
+demand/*.m,include,code
+metrics/*.m,include,code
+stress/*.m,include,code
+scores/*.m,include,code
+outputs/*.m,include,code
+outputs/inspection/*.m,include,code
+plotting/*,include,code and the licences of its two third-party files
+provenance/*.m,include,code that builds the graph versions in data/
+tests/*.m,include,test suites (NEC_runTests.m)
+tests/fixtures/*.m,include,the Rev1 gravity sweep; a test fixture (testExperimentRunner; D48)
+external/DomiRank/**,include,DomiRank port (CC BY 4.0 of the authors' archived code; D83)
+data/**,include,processed data (CC BY 4.0; D52)
+results/.gitkeep,include,keeps an empty results/ folder for the runs

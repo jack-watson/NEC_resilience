@@ -1,0 +1,49 @@
+# NEC_codebase_Rev2: what git leaves out (tracker row 14, ledger decision D29)
+#
+# Tracked: MATLAB code, the DomiRank port, and small data files (the dated
+# graph files in data/, the ridership-harmonization CSVs, the edge tables,
+# tripLenTbl.csv and systemShareTbl.csv).
+# Not tracked: results and other large files, and non-code documents.
+# Some results stay in the folder untracked because tests read them:
+#   data/GCC_workspace_24July2026.mat         tests/testTopkDiagnostics.m
+#   results/GMRSA_rankShiftTbl.csv            tests/testTopkDiagnostics.m
+#   results/PEG_station_metrics_24Oct2026.mat tests/testPEGStationMetrics.m
+
+# Results: the results folder (kept, empty, by .gitkeep), figure folders,
+# figures, root result tables and MAT-files other than the graph files and the
+# platform-expanded graph files (tracker row 15)
+/results/*
+!/results/.gitkeep
+/GMRSA_*
+*.png
+*.fig
+*.mat
+!/data/BosWash_graph_*.mat
+!/data/BosWash_PEG_*.mat
+
+# Credentials: the cluster's SSH key lived in cluster/ until 8 Nov 2026 and
+# must never be committed (tracker row 37)
+/cluster/
+
+# Non-code documents and archives (the frozen numbers registry's macro file
+# in registry/ is tracked: tracker row 56)
+/LaTeX/
+*.docx
+*.doc
+*.pdf
+*.tex
+!/registry/*.tex
+*.bib
+*.zip
+~$*
+
+# MATLAB and operating-system by-products
+*.asv
+*.m~
+*.autosave
+slprj/
+codegen/
+*.slxc
+Thumbs.db
+desktop.ini
+.DS_Store

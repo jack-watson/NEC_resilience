@@ -1,0 +1,787 @@
+% NEC numbers registry, group rev2: 777 quantities (writeRegistry.m, 2026-12-14 12:39)
+% Registry config/registry.csv; code at commit f122cf6
+% Sources: rev2 = run baseline (commit bb331d2)
+% Sources: rev2conf = 9 runs, baseline baseline (commit bb331d2)
+% Sources: rev2grav = 23 runs, baseline baseline (commit bb331d2, ca57272)
+% Sources: rev2dr = 2 runs, baseline baseline (commit bb331d2)
+% Sources: rev2attr = 4 graph versions (graph21Jun, graph24Oct, graph27Oct, baseline), last run baseline (commit bb331d2)
+% Sources: rev1 = run rev1_20261106T195800 (commit 69b8576)
+% Status: 0 match, 0 misprint (flagged), 0 mismatch, 777 unchecked
+% Misprints take the computed value; the comment gives what the text printed.
+\newcommand{\necStations}{1,641}% stations (nodes) of the corrected NEC graph G
+\newcommand{\necSegments}{1,797}% rail segments (edges) of G
+\newcommand{\necSystems}{15}% rail systems (layers) of the analysis
+\newcommand{\necSystemsWord}{fifteen}% rail systems (layers), in words
+\newcommand{\necSystemsOther}{14}% systems other than the focal system
+\newcommand{\necUrbanSystemsWord}{six}% urban systems, in words
+\newcommand{\necRegionalSystemsWord}{eight}% regional systems, in words
+\newcommand{\necIntercitySystemsWord}{one}% intercity systems, in words
+\newcommand{\necInterchanges}{96}% interchanges: stations in more than one system
+\newcommand{\necInterchangesWord}{Ninety-six}% interchanges, in words (capitalized: the text may begin a sentence with it)
+\newcommand{\necInterchangesAllScales}{12}% stations served by all three scales (urban, regional and intercity)
+\newcommand{\necInterchangesAllScalesWord}{twelve}% stations served by all three scales, in words
+\newcommand{\necScales}{3}% system scales
+\newcommand{\necScalesWord}{three}% system scales, in words
+\newcommand{\necMetricsWord}{six}% station-ranking metrics, in words
+\newcommand{\necSystemStations}{1,758}% system stations: each interchange counted once per system it serves
+\newcommand{\necLayersSplitWord}{three}% systems whose own graph S^k is disconnected at baseline (D33), in words
+\newcommand{\necComponentsWithoutIntercity}{3}% connected components of the urban and regional systems without the intercity layer (each layer's own links)
+\newcommand{\necComponentsWithoutIntercityWord}{three}% components without the intercity layer, in words
+\newcommand{\necComponents}{1}% connected components of the corridor graph G
+\newcommand{\necCorridorBoardingsBillions}{2.669}% annual boardings of the corridor's stations, the gravity model's total demand (billions)
+\newcommand{\necCorridorBoardings}{2,669,278,580}% annual boardings of the corridor's stations
+\newcommand{\necTopK}{10}% main size K of the top-K lists (the middle of the three fixed sizes, D26)
+\newcommand{\necTopKWord}{ten}% main size of the top-K lists, in words (top-ten)
+\newcommand{\necTopKSmall}{5}% smallest fixed list size
+\newcommand{\necTopKLarge}{20}% largest fixed list size
+\newcommand{\necListShareSmall}{5}% proportional list share p, small (%)
+\newcommand{\necListShareMid}{10}% proportional list share p, mid (%)
+\newcommand{\necListShareLarge}{20}% proportional list share p, large (%)
+\newcommand{\necListFloor}{3}% fewest stations of a proportional list
+\newcommand{\necPermutations}{100}% seeded permutations of random tie-breaking (D19, D35, D42)
+\newcommand{\necRankDigits}{12}% significant digits of the scores before ranking (D20)
+\newcommand{\necGravThetaBase}{1.5}% distance-decay parameter theta of the baseline gravity model (power law)
+\newcommand{\necGravExpScale}{27.64}% scale d_0 of the exponential deterrence function: the median finite off-diagonal network cost in G
+\newcommand{\necGravIterations}{19}% balancing iterations of the corridor's baseline gravity model
+\newcommand{\necTripLengthMean}{9.83}% trip-weighted mean network cost of the corridor's modeled trips
+\newcommand{\necTripLengthMedian}{6.13}% median network cost of the modeled trips
+\newcommand{\necTripLengthPNinety}{24.70}% 90th percentile of the network cost of the modeled trips
+\newcommand{\necTripsCrossShare}{27.4}% share of the corridor's modeled trips between stations that share no system (%; the reported rule, D21)
+\newcommand{\necTripsWithinShare}{72.6}% share of the corridor's modeled trips within a system (%; the reported rule, D21)
+\newcommand{\necTripsCrossShareRevOneRule}{48.7}% cross-system share of the baseline's modeled trips under Rev1's labelling rule (%; D21)
+\newcommand{\necPlatforms}{1,758}% platform nodes of the platform-expanded graph (one per station and system)
+\newcommand{\necPegTransferEdges}{142}% transfer edges of cost tau between the platforms of an interchange
+\newcommand{\necPegIntraEdges}{1,813}% edges within a system's layer of the platform-expanded graph
+\newcommand{\necPegEdges}{1,963}% edges of the platform-expanded graph
+\newcommand{\necConnectorLinks}{7}% inter-system links between separate stations kept as links (D23)
+\newcommand{\necConnectorLinksWord}{seven}% inter-system links kept as links, in words
+\newcommand{\necSpeedUrban}{17.9}% average operating speed of the urban scale, the conversion of tau to minutes (mph; D4, D38)
+\newcommand{\necSpeedRegional}{30}% average operating speed of the regional scale, the conversion of tau to minutes (mph; D4, D38)
+\newcommand{\necSpeedIntercity}{75}% average operating speed of the intercity scale, the conversion of tau to minutes (mph; D4, D38)
+\newcommand{\necDomirankNetworks}{16}% networks with a DomiRank solve: the corridor G and the 15 layers
+\newcommand{\necDomirankGridPoints}{101}% values of sigma searched on each network's grid
+\newcommand{\necDomirankGridSafety}{0.9999}% top of the sigma grid as a share of the bound 1/|lambda_min|
+\newcommand{\necDomirankGridTopLayers}{2}% layers whose sigma is the top of the grid (CT Rail, PATH)
+\newcommand{\necDomirankGridTopLayersWord}{two}% layers whose sigma is the top of the grid, in words
+\newcommand{\necDomirankShareMin}{0.33}% smallest sigma as a share of its bound over the 16 networks
+\newcommand{\necDomirankShareCorridor}{0.93}% sigma of the corridor G as a share of its bound
+\newcommand{\necDomirankSigmaCorridor}{0.247}% sigma of the corridor G
+\newcommand{\necDomirankTiesCtRail}{100}% grid values tied at the minimum objective, CT Rail
+\newcommand{\necDomirankTiesPath}{43}% grid values tied at the minimum objective, PATH
+\newcommand{\necDomirankConverged}{16}% networks whose final DomiRank solve converged
+\newcommand{\necDegreeSpearmanIsoConn}{0.514}% Spearman correlation of the isolated and connected Degree rankings, mean over the systems (tie-aware, D19)
+\newcommand{\necDegreeOverlapIsoConn}{48.0}% overlap of the isolated and connected Degree top-ten lists, mean over the systems (%; tie-aware)
+\newcommand{\necDegreeKappaIsoConn}{0.299}% chance-corrected overlap kappa of the Degree top-ten lists, mean over the systems (tie-aware)
+\newcommand{\necClosenessSpearmanIsoConn}{0.524}% Spearman correlation of the isolated and connected Closeness rankings, mean over the systems (tie-aware, D19)
+\newcommand{\necClosenessOverlapIsoConn}{36.0}% overlap of the isolated and connected Closeness top-ten lists, mean over the systems (%; tie-aware)
+\newcommand{\necClosenessKappaIsoConn}{0.181}% chance-corrected overlap kappa of the Closeness top-ten lists, mean over the systems (tie-aware)
+\newcommand{\necEfficiencyLossSpearmanIsoConn}{0.431}% Spearman correlation of the isolated and connected Efficiency rankings, mean over the systems (tie-aware, D19)
+\newcommand{\necEfficiencyLossOverlapIsoConn}{48.7}% overlap of the isolated and connected Efficiency top-ten lists, mean over the systems (%; tie-aware)
+\newcommand{\necEfficiencyLossKappaIsoConn}{0.305}% chance-corrected overlap kappa of the Efficiency top-ten lists, mean over the systems (tie-aware)
+\newcommand{\necBetweennessSpearmanIsoConn}{0.435}% Spearman correlation of the isolated and connected Betweenness rankings, mean over the systems (tie-aware, D19)
+\newcommand{\necBetweennessOverlapIsoConn}{50.2}% overlap of the isolated and connected Betweenness top-ten lists, mean over the systems (%; tie-aware)
+\newcommand{\necBetweennessKappaIsoConn}{0.320}% chance-corrected overlap kappa of the Betweenness top-ten lists, mean over the systems (tie-aware)
+\newcommand{\necRwbcSpearmanIsoConn}{0.500}% Spearman correlation of the isolated and connected RWBC rankings, mean over the systems (tie-aware, D19)
+\newcommand{\necRwbcOverlapIsoConn}{53.3}% overlap of the isolated and connected RWBC top-ten lists, mean over the systems (%; tie-aware)
+\newcommand{\necRwbcKappaIsoConn}{0.353}% chance-corrected overlap kappa of the RWBC top-ten lists, mean over the systems (tie-aware)
+\newcommand{\necDomirankSpearmanIsoConn}{0.534}% Spearman correlation of the isolated and connected DomiRank rankings, mean over the systems (tie-aware, D19)
+\newcommand{\necDomirankOverlapIsoConn}{50.7}% overlap of the isolated and connected DomiRank top-ten lists, mean over the systems (%; tie-aware)
+\newcommand{\necDomirankKappaIsoConn}{0.338}% chance-corrected overlap kappa of the DomiRank top-ten lists, mean over the systems (tie-aware)
+\newcommand{\necRwbcDeclineIsoTop}{12.6}% mean decline of the isolated top-ten RWBC stations re-ranked under the connected lens (% of system size; tie-aware)
+\newcommand{\necRwbcDeclineConnTop}{20.9}% mean decline of the connected top-ten RWBC stations re-ranked under the isolated lens (% of system size; tie-aware)
+\newcommand{\necOverlapChanceMin}{2.4}% min over the systems of the top-ten overlap two random rankings share, K/N (%)
+\newcommand{\necOverlapChanceMax}{76.9}% max over the systems of the top-ten overlap two random rankings share, K/N (%)
+\newcommand{\necOverlapChanceMean}{19.5}% mean over the systems of the top-ten overlap two random rankings share, K/N (%)
+\newcommand{\necRwbcSystemsAtChance}{2}% systems whose RWBC top-ten lists agree no better than chance (kappa <= 0)
+\newcommand{\necRwbcSystemsAtChanceWord}{two}% systems at or below chance (RWBC, top ten), in words
+\newcommand{\necRwbcKappaPath}{\ensuremath{-}0.30}% kappa of PATH's RWBC top-ten lists
+\newcommand{\necRwbcKappaMedian}{0.451}% median over the systems of kappa, RWBC top ten
+\newcommand{\necRwbcKappaMin}{\ensuremath{-}0.30}% min over the systems of kappa, RWBC top ten
+\newcommand{\necRwbcKappaMax}{0.78}% max over the systems of kappa, RWBC top ten
+\newcommand{\necRwbcOverlapNode}{48.2}% station-weighted (N_k) mean of the RWBC top-ten overlap (%)
+\newcommand{\necRwbcKappaNode}{0.426}% station-weighted (N_k) mean of kappa, RWBC top ten
+\newcommand{\necRwbcSpearmanNode}{0.654}% station-weighted (N_k) mean of the isolated-connected Spearman correlation, RWBC
+\newcommand{\necRwbcOverlapRider}{40.5}% ridership-weighted (R_k) mean of the RWBC top-ten overlap (%)
+\newcommand{\necRwbcKappaRider}{0.350}% ridership-weighted (R_k) mean of kappa, RWBC top ten
+\newcommand{\necRwbcSpearmanRider}{0.648}% ridership-weighted (R_k) mean of the isolated-connected Spearman correlation, RWBC
+\newcommand{\necRwbcSpearmanMedian}{0.606}% median over the systems of the isolated-connected Spearman correlation, RWBC
+\newcommand{\necRwbcOverlapKFive}{34.7}% overlap of the isolated and connected RWBC top-5 lists, mean over the systems with such lists (%)
+\newcommand{\necRwbcKappaKFive}{0.246}% kappa of the RWBC top-5 lists, mean over the systems with such lists
+\newcommand{\necRwbcOverlapKTwenty}{66.9}% overlap of the isolated and connected RWBC top-20 lists, mean over the systems with such lists (%)
+\newcommand{\necRwbcKappaKTwenty}{0.511}% kappa of the RWBC top-20 lists, mean over the systems with such lists
+\newcommand{\necRwbcOverlapPropTen}{45.8}% overlap of the isolated and connected RWBC 10% proportional lists, mean over the systems with such lists (%)
+\newcommand{\necRwbcKappaPropTen}{0.376}% kappa of the RWBC 10% proportional lists, mean over the systems with such lists
+\newcommand{\necRwbcRboChance}{0.288}% chance-corrected rank-biased overlap at persistence 0.9, RWBC, mean over the systems
+\newcommand{\necRwbcRboChanceDeep}{0.370}% chance-corrected rank-biased overlap at persistence 0.98, RWBC, mean over the systems
+\newcommand{\necKappaMetricMin}{0.18}% smallest mean over the systems of the isolated-connected kappa among the six metrics
+\newcommand{\necKappaMetricMax}{0.35}% largest mean over the systems of the isolated-connected kappa among the six metrics
+\newcommand{\necOverlapMetricMin}{36.0}% smallest mean over the systems of the isolated-connected overlap among the six metrics
+\newcommand{\necOverlapMetricMax}{53.3}% largest mean over the systems of the isolated-connected overlap among the six metrics
+\newcommand{\necSpearmanMetricMin}{0.43}% smallest mean over the systems of the isolated-connected spearman among the six metrics
+\newcommand{\necSpearmanMetricMax}{0.53}% largest mean over the systems of the isolated-connected spearman among the six metrics
+\newcommand{\necListsAboveChance}{443}% lists (systems, metrics and the six list sizes) whose tie-aware overlap is above chance
+\newcommand{\necListsTotal}{528}% lists evaluated: systems, metrics and the six list sizes with K < N
+\newcommand{\necGatewayRankWorst}{7}% worst connected rank, within its own system, of the 12 interchanges the connected RWBC lens promotes most, over the baseline and every whole-station configuration
+\newcommand{\necGatewayRankWorstBase}{6}% worst connected rank in the baseline of the 12 interchanges the connected RWBC lens promotes most
+\newcommand{\necGatewayRankWorstWord}{seven}% worst connected rank of the 12 promoted interchanges over the configurations, in words
+\newcommand{\necRwbcCorrRecIso}{0.769}% corridor recovery score rho_r, isolated RWBC order, mean over the systems (network efficiency)
+\newcommand{\necRwbcCorrRecConn}{0.920}% corridor recovery score rho_r, connected RWBC order, mean over the systems (network efficiency)
+\newcommand{\necRwbcCorrRecDiff}{0.151}% absolute difference of the corridor recovery score rho_r, connected minus isolated RWBC order, mean over the systems (network efficiency)
+\newcommand{\necRwbcCorrRecGain}{19.6}% relative gain of the corridor recovery score rho_r, connected against isolated RWBC order (%; ratio of the means, D27; network efficiency)
+\newcommand{\necRwbcCorrRecMedian}{18.1}% median over the systems of the per-system relative change of the corridor recovery score rho_r, RWBC (%)
+\newcommand{\necRwbcCorrRecMin}{1.6}% min over the systems of the per-system relative change of the corridor recovery score rho_r, RWBC (%)
+\newcommand{\necRwbcCorrRecMax}{68.6}% max over the systems of the per-system relative change of the corridor recovery score rho_r, RWBC (%)
+\newcommand{\necRwbcCorrRecIsoNode}{0.709}% station-weighted (N_k) mean of the corridor recovery score rho_r, isolated RWBC order
+\newcommand{\necRwbcCorrRecConnNode}{0.879}% station-weighted (N_k) mean of the corridor recovery score rho_r, connected RWBC order
+\newcommand{\necRwbcCorrRecIsoRider}{0.662}% ridership-weighted (R_k) mean of the corridor recovery score rho_r, isolated RWBC order
+\newcommand{\necRwbcCorrRecConnRider}{0.819}% ridership-weighted (R_k) mean of the corridor recovery score rho_r, connected RWBC order
+\newcommand{\necRwbcCorrFailIso}{0.226}% corridor criticality-screening score D_f, isolated RWBC order, mean over the systems (network efficiency)
+\newcommand{\necRwbcCorrFailConn}{0.305}% corridor criticality-screening score D_f, connected RWBC order, mean over the systems (network efficiency)
+\newcommand{\necRwbcCorrFailDiff}{0.078}% absolute difference of the corridor criticality-screening score D_f, connected minus isolated RWBC order, mean over the systems (network efficiency)
+\newcommand{\necRwbcCorrFailGain}{34.5}% relative gain of the corridor criticality-screening score D_f, connected against isolated RWBC order (%; ratio of the means, D27; network efficiency)
+\newcommand{\necRwbcCorrFailMedian}{24.4}% median over the systems of the per-system relative change of the corridor criticality-screening score D_f, RWBC (%)
+\newcommand{\necRwbcCorrFailMin}{4.7}% min over the systems of the per-system relative change of the corridor criticality-screening score D_f, RWBC (%)
+\newcommand{\necRwbcCorrFailMax}{466.1}% max over the systems of the per-system relative change of the corridor criticality-screening score D_f, RWBC (%)
+\newcommand{\necRwbcCorrFailIsoNode}{0.324}% station-weighted (N_k) mean of the corridor criticality-screening score D_f, isolated RWBC order
+\newcommand{\necRwbcCorrFailConnNode}{0.404}% station-weighted (N_k) mean of the corridor criticality-screening score D_f, connected RWBC order
+\newcommand{\necRwbcCorrFailIsoRider}{0.390}% ridership-weighted (R_k) mean of the corridor criticality-screening score D_f, isolated RWBC order
+\newcommand{\necRwbcCorrFailConnRider}{0.510}% ridership-weighted (R_k) mean of the corridor criticality-screening score D_f, connected RWBC order
+\newcommand{\necRwbcSysRecIso}{0.393}% local (focal-system) recovery score rho_r, isolated RWBC order, mean over the systems (network efficiency)
+\newcommand{\necRwbcSysRecConn}{0.328}% local (focal-system) recovery score rho_r, connected RWBC order, mean over the systems (network efficiency)
+\newcommand{\necRwbcSysRecDiff}{\ensuremath{-}0.065}% absolute difference of the local (focal-system) recovery score rho_r, connected minus isolated RWBC order, mean over the systems (network efficiency)
+\newcommand{\necRwbcSysRecLoss}{16.5}% relative loss of the local (focal-system) recovery score rho_r, connected against isolated RWBC order (%; ratio of the means, D27; network efficiency)
+\newcommand{\necRwbcSysRecMedian}{\ensuremath{-}20.2}% median over the systems of the per-system relative change of the local (focal-system) recovery score rho_r, RWBC (%)
+\newcommand{\necRwbcSysRecMin}{\ensuremath{-}34.0}% min over the systems of the per-system relative change of the local (focal-system) recovery score rho_r, RWBC (%)
+\newcommand{\necRwbcSysRecMax}{5.4}% max over the systems of the per-system relative change of the local (focal-system) recovery score rho_r, RWBC (%)
+\newcommand{\necRwbcSysRecIsoNode}{0.400}% station-weighted (N_k) mean of the local (focal-system) recovery score rho_r, isolated RWBC order
+\newcommand{\necRwbcSysRecConnNode}{0.338}% station-weighted (N_k) mean of the local (focal-system) recovery score rho_r, connected RWBC order
+\newcommand{\necRwbcSysRecIsoRider}{0.395}% ridership-weighted (R_k) mean of the local (focal-system) recovery score rho_r, isolated RWBC order
+\newcommand{\necRwbcSysRecConnRider}{0.320}% ridership-weighted (R_k) mean of the local (focal-system) recovery score rho_r, connected RWBC order
+\newcommand{\necRwbcSysFailIso}{0.799}% local (focal-system) criticality-screening score D_f, isolated RWBC order, mean over the systems (network efficiency)
+\newcommand{\necRwbcSysFailConn}{0.794}% local (focal-system) criticality-screening score D_f, connected RWBC order, mean over the systems (network efficiency)
+\newcommand{\necRwbcSysFailDiff}{\ensuremath{-}0.005}% absolute difference of the local (focal-system) criticality-screening score D_f, connected minus isolated RWBC order, mean over the systems (network efficiency)
+\newcommand{\necRwbcSysFailChange}{\ensuremath{-}0.64}% relative change of the local (focal-system) criticality-screening score D_f, connected against isolated RWBC order (%; ratio of the means, D27; network efficiency)
+\newcommand{\necRwbcSysFailMedian}{0.2}% median over the systems of the per-system relative change of the local (focal-system) criticality-screening score D_f, RWBC (%)
+\newcommand{\necRwbcSysFailMin}{\ensuremath{-}13.1}% min over the systems of the per-system relative change of the local (focal-system) criticality-screening score D_f, RWBC (%)
+\newcommand{\necRwbcSysFailMax}{9.4}% max over the systems of the per-system relative change of the local (focal-system) criticality-screening score D_f, RWBC (%)
+\newcommand{\necRwbcSysFailIsoNode}{0.827}% station-weighted (N_k) mean of the local (focal-system) criticality-screening score D_f, isolated RWBC order
+\newcommand{\necRwbcSysFailConnNode}{0.834}% station-weighted (N_k) mean of the local (focal-system) criticality-screening score D_f, connected RWBC order
+\newcommand{\necRwbcSysFailIsoRider}{0.862}% ridership-weighted (R_k) mean of the local (focal-system) criticality-screening score D_f, isolated RWBC order
+\newcommand{\necRwbcSysFailConnRider}{0.870}% ridership-weighted (R_k) mean of the local (focal-system) criticality-screening score D_f, connected RWBC order
+\newcommand{\necGccRwbcCorrRecIso}{0.821}% corridor recovery score rho_r, isolated RWBC order, mean over the systems (giant component)
+\newcommand{\necGccRwbcCorrRecConn}{0.948}% corridor recovery score rho_r, connected RWBC order, mean over the systems (giant component)
+\newcommand{\necGccRwbcCorrRecDiff}{0.127}% absolute difference of the corridor recovery score rho_r, connected minus isolated RWBC order, mean over the systems (giant component)
+\newcommand{\necGccRwbcCorrRecGain}{15.5}% relative gain of the corridor recovery score rho_r, connected against isolated RWBC order (%; ratio of the means, D27; giant component)
+\newcommand{\necGccRwbcCorrFailIso}{0.177}% corridor criticality-screening score D_f, isolated RWBC order, mean over the systems (giant component)
+\newcommand{\necGccRwbcCorrFailConn}{0.238}% corridor criticality-screening score D_f, connected RWBC order, mean over the systems (giant component)
+\newcommand{\necGccRwbcCorrFailDiff}{0.061}% absolute difference of the corridor criticality-screening score D_f, connected minus isolated RWBC order, mean over the systems (giant component)
+\newcommand{\necGccRwbcCorrFailGain}{34.6}% relative gain of the corridor criticality-screening score D_f, connected against isolated RWBC order (%; ratio of the means, D27; giant component)
+\newcommand{\necGccRwbcSysRecIso}{0.476}% local (focal-system) recovery score rho_r, isolated RWBC order, mean over the systems (giant component)
+\newcommand{\necGccRwbcSysRecConn}{0.400}% local (focal-system) recovery score rho_r, connected RWBC order, mean over the systems (giant component)
+\newcommand{\necGccRwbcSysRecDiff}{\ensuremath{-}0.076}% absolute difference of the local (focal-system) recovery score rho_r, connected minus isolated RWBC order, mean over the systems (giant component)
+\newcommand{\necGccRwbcSysRecLoss}{16.0}% relative loss of the local (focal-system) recovery score rho_r, connected against isolated RWBC order (%; ratio of the means, D27; giant component)
+\newcommand{\necGccRwbcSysFailIso}{0.795}% local (focal-system) criticality-screening score D_f, isolated RWBC order, mean over the systems (giant component)
+\newcommand{\necGccRwbcSysFailConn}{0.789}% local (focal-system) criticality-screening score D_f, connected RWBC order, mean over the systems (giant component)
+\newcommand{\necGccRwbcSysFailDiff}{\ensuremath{-}0.007}% absolute difference of the local (focal-system) criticality-screening score D_f, connected minus isolated RWBC order, mean over the systems (giant component)
+\newcommand{\necGccRwbcSysFailChange}{\ensuremath{-}0.84}% relative change of the local (focal-system) criticality-screening score D_f, connected against isolated RWBC order (%; ratio of the means, D27; giant component)
+\newcommand{\necAccRwbcCorrRecIso}{0.919}% corridor recovery score rho_r, isolated RWBC order, mean over the systems (demand-weighted accessibility)
+\newcommand{\necAccRwbcCorrRecConn}{0.968}% corridor recovery score rho_r, connected RWBC order, mean over the systems (demand-weighted accessibility)
+\newcommand{\necAccRwbcCorrRecDiff}{0.049}% absolute difference of the corridor recovery score rho_r, connected minus isolated RWBC order, mean over the systems (demand-weighted accessibility)
+\newcommand{\necAccRwbcCorrRecGain}{5.4}% relative gain of the corridor recovery score rho_r, connected against isolated RWBC order (%; ratio of the means, D27; demand-weighted accessibility)
+\newcommand{\necAccRwbcCorrFailIso}{0.087}% corridor criticality-screening score D_f, isolated RWBC order, mean over the systems (demand-weighted accessibility)
+\newcommand{\necAccRwbcCorrFailConn}{0.127}% corridor criticality-screening score D_f, connected RWBC order, mean over the systems (demand-weighted accessibility)
+\newcommand{\necAccRwbcCorrFailDiff}{0.040}% absolute difference of the corridor criticality-screening score D_f, connected minus isolated RWBC order, mean over the systems (demand-weighted accessibility)
+\newcommand{\necAccRwbcCorrFailGain}{45.6}% relative gain of the corridor criticality-screening score D_f, connected against isolated RWBC order (%; ratio of the means, D27; demand-weighted accessibility)
+\newcommand{\necAccRwbcSysRecIso}{0.442}% local (focal-system) recovery score rho_r, isolated RWBC order, mean over the systems (demand-weighted accessibility)
+\newcommand{\necAccRwbcSysRecConn}{0.565}% local (focal-system) recovery score rho_r, connected RWBC order, mean over the systems (demand-weighted accessibility)
+\newcommand{\necAccRwbcSysRecDiff}{0.123}% absolute difference of the local (focal-system) recovery score rho_r, connected minus isolated RWBC order, mean over the systems (demand-weighted accessibility)
+\newcommand{\necAccRwbcSysRecChange}{27.8}% relative change of the local (focal-system) recovery score rho_r, connected against isolated RWBC order (%; ratio of the means, D27; demand-weighted accessibility)
+\newcommand{\necAccRwbcSysFailIso}{0.800}% local (focal-system) criticality-screening score D_f, isolated RWBC order, mean over the systems (demand-weighted accessibility)
+\newcommand{\necAccRwbcSysFailConn}{0.823}% local (focal-system) criticality-screening score D_f, connected RWBC order, mean over the systems (demand-weighted accessibility)
+\newcommand{\necAccRwbcSysFailDiff}{0.023}% absolute difference of the local (focal-system) criticality-screening score D_f, connected minus isolated RWBC order, mean over the systems (demand-weighted accessibility)
+\newcommand{\necAccRwbcSysFailChange}{2.91}% relative change of the local (focal-system) criticality-screening score D_f, connected against isolated RWBC order (%; ratio of the means, D27; demand-weighted accessibility)
+\newcommand{\necAllCorrRecIso}{0.764}% corridor recovery score rho_r, six metrics pooled over the 90 cases: I (network efficiency; D27)
+\newcommand{\necAllCorrRecConn}{0.890}% corridor recovery score rho_r, six metrics pooled over the 90 cases: C (network efficiency; D27)
+\newcommand{\necAllCorrRecDiff}{0.126}% corridor recovery score rho_r, six metrics pooled over the 90 cases: diff (network efficiency; D27)
+\newcommand{\necAllCorrRecRel}{16.5}% corridor recovery score rho_r, six metrics pooled over the 90 cases: ratioOfMeans (network efficiency; D27)
+\newcommand{\necAllCorrRecMedian}{13.0}% corridor recovery score rho_r, six metrics pooled over the 90 cases: median (network efficiency; D27)
+\newcommand{\necAllCorrRecIsoUrban}{0.772}% corridor recovery score rho_r, six metrics pooled over the urban systems: I (network efficiency; D27)
+\newcommand{\necAllCorrRecConnUrban}{0.894}% corridor recovery score rho_r, six metrics pooled over the urban systems: C (network efficiency; D27)
+\newcommand{\necAllCorrRecDiffUrban}{0.122}% corridor recovery score rho_r, six metrics pooled over the urban systems: diff (network efficiency; D27)
+\newcommand{\necAllCorrRecRelUrban}{15.8}% corridor recovery score rho_r, six metrics pooled over the urban systems: ratioOfMeans (network efficiency; D27)
+\newcommand{\necAllCorrRecMedianUrban}{13.0}% corridor recovery score rho_r, six metrics pooled over the urban systems: median (network efficiency; D27)
+\newcommand{\necAllCorrRecIsoRegional}{0.771}% corridor recovery score rho_r, six metrics pooled over the regional systems: I (network efficiency; D27)
+\newcommand{\necAllCorrRecConnRegional}{0.908}% corridor recovery score rho_r, six metrics pooled over the regional systems: C (network efficiency; D27)
+\newcommand{\necAllCorrRecDiffRegional}{0.137}% corridor recovery score rho_r, six metrics pooled over the regional systems: diff (network efficiency; D27)
+\newcommand{\necAllCorrRecRelRegional}{17.8}% corridor recovery score rho_r, six metrics pooled over the regional systems: ratioOfMeans (network efficiency; D27)
+\newcommand{\necAllCorrRecMedianRegional}{15.1}% corridor recovery score rho_r, six metrics pooled over the regional systems: median (network efficiency; D27)
+\newcommand{\necAllCorrRecIsoIntercity}{0.662}% corridor recovery score rho_r, six metrics pooled over the intercity systems: I (network efficiency; D27)
+\newcommand{\necAllCorrRecConnIntercity}{0.730}% corridor recovery score rho_r, six metrics pooled over the intercity systems: C (network efficiency; D27)
+\newcommand{\necAllCorrRecDiffIntercity}{0.068}% corridor recovery score rho_r, six metrics pooled over the intercity systems: diff (network efficiency; D27)
+\newcommand{\necAllCorrRecRelIntercity}{10.3}% corridor recovery score rho_r, six metrics pooled over the intercity systems: ratioOfMeans (network efficiency; D27)
+\newcommand{\necAllCorrRecMedianIntercity}{10.7}% corridor recovery score rho_r, six metrics pooled over the intercity systems: median (network efficiency; D27)
+\newcommand{\necAllCorrFailIso}{0.231}% corridor criticality-screening score D_f, six metrics pooled over the 90 cases: I (network efficiency; D27)
+\newcommand{\necAllCorrFailConn}{0.300}% corridor criticality-screening score D_f, six metrics pooled over the 90 cases: C (network efficiency; D27)
+\newcommand{\necAllCorrFailDiff}{0.069}% corridor criticality-screening score D_f, six metrics pooled over the 90 cases: diff (network efficiency; D27)
+\newcommand{\necAllCorrFailRel}{29.7}% corridor criticality-screening score D_f, six metrics pooled over the 90 cases: ratioOfMeans (network efficiency; D27)
+\newcommand{\necAllCorrFailMedian}{21.9}% corridor criticality-screening score D_f, six metrics pooled over the 90 cases: median (network efficiency; D27)
+\newcommand{\necAllCorrFailIsoUrban}{0.210}% corridor criticality-screening score D_f, six metrics pooled over the urban systems: I (network efficiency; D27)
+\newcommand{\necAllCorrFailConnUrban}{0.293}% corridor criticality-screening score D_f, six metrics pooled over the urban systems: C (network efficiency; D27)
+\newcommand{\necAllCorrFailDiffUrban}{0.083}% corridor criticality-screening score D_f, six metrics pooled over the urban systems: diff (network efficiency; D27)
+\newcommand{\necAllCorrFailRelUrban}{39.5}% corridor criticality-screening score D_f, six metrics pooled over the urban systems: ratioOfMeans (network efficiency; D27)
+\newcommand{\necAllCorrFailMedianUrban}{16.1}% corridor criticality-screening score D_f, six metrics pooled over the urban systems: median (network efficiency; D27)
+\newcommand{\necAllCorrFailIsoRegional}{0.202}% corridor criticality-screening score D_f, six metrics pooled over the regional systems: I (network efficiency; D27)
+\newcommand{\necAllCorrFailConnRegional}{0.265}% corridor criticality-screening score D_f, six metrics pooled over the regional systems: C (network efficiency; D27)
+\newcommand{\necAllCorrFailDiffRegional}{0.062}% corridor criticality-screening score D_f, six metrics pooled over the regional systems: diff (network efficiency; D27)
+\newcommand{\necAllCorrFailRelRegional}{30.8}% corridor criticality-screening score D_f, six metrics pooled over the regional systems: ratioOfMeans (network efficiency; D27)
+\newcommand{\necAllCorrFailMedianRegional}{24.8}% corridor criticality-screening score D_f, six metrics pooled over the regional systems: median (network efficiency; D27)
+\newcommand{\necAllCorrFailIsoIntercity}{0.587}% corridor criticality-screening score D_f, six metrics pooled over the intercity systems: I (network efficiency; D27)
+\newcommand{\necAllCorrFailConnIntercity}{0.618}% corridor criticality-screening score D_f, six metrics pooled over the intercity systems: C (network efficiency; D27)
+\newcommand{\necAllCorrFailDiffIntercity}{0.032}% corridor criticality-screening score D_f, six metrics pooled over the intercity systems: diff (network efficiency; D27)
+\newcommand{\necAllCorrFailRelIntercity}{5.4}% corridor criticality-screening score D_f, six metrics pooled over the intercity systems: ratioOfMeans (network efficiency; D27)
+\newcommand{\necAllCorrFailMedianIntercity}{5.8}% corridor criticality-screening score D_f, six metrics pooled over the intercity systems: median (network efficiency; D27)
+\newcommand{\necAllCorrFailGainUrban}{122.3}% corridor D_f, six metrics pooled over the urban systems: mean of the per-case relative changes, Rev1's statistic kept for continuity (%; network efficiency)
+\newcommand{\necAllCorrFailMaxUrban}{638.4}% largest per-case relative change of the corridor D_f among the urban systems' cases (%; efficiency)
+\newcommand{\necAllCorrFailGainRegional}{62.1}% corridor D_f, six metrics pooled over the regional systems: mean of the per-case relative changes, Rev1's statistic kept for continuity (%; network efficiency)
+\newcommand{\necAllCorrFailMaxRegional}{414.8}% largest per-case relative change of the corridor D_f among the regional systems' cases (%; efficiency)
+\newcommand{\necAllCorrFailGainIntercity}{5.4}% corridor D_f, six metrics pooled over the intercity systems: mean of the per-case relative changes, Rev1's statistic kept for continuity (%; network efficiency)
+\newcommand{\necAllCorrFailMaxIntercity}{9.2}% largest per-case relative change of the corridor D_f among the intercity systems' cases (%; efficiency)
+\newcommand{\necAllSysRecIso}{0.342}% local recovery score rho_r, six metrics pooled over the 90 cases: I (network efficiency; D27)
+\newcommand{\necAllSysRecConn}{0.294}% local recovery score rho_r, six metrics pooled over the 90 cases: C (network efficiency; D27)
+\newcommand{\necAllSysRecDiff}{\ensuremath{-}0.048}% local recovery score rho_r, six metrics pooled over the 90 cases: diff (network efficiency; D27)
+\newcommand{\necAllSysRecRel}{\ensuremath{-}14.1}% local recovery score rho_r, six metrics pooled over the 90 cases: ratioOfMeans (network efficiency; D27)
+\newcommand{\necAllSysRecMedian}{\ensuremath{-}11.5}% local recovery score rho_r, six metrics pooled over the 90 cases: median (network efficiency; D27)
+\newcommand{\necAllSysRecDiffUrban}{\ensuremath{-}0.047}% local recovery score rho_r, six metrics pooled over the urban systems: diff (network efficiency; D27)
+\newcommand{\necAllSysRecDiffRegional}{\ensuremath{-}0.055}% local recovery score rho_r, six metrics pooled over the regional systems: diff (network efficiency; D27)
+\newcommand{\necAllSysRecDiffIntercity}{0.002}% local recovery score rho_r, six metrics pooled over the intercity systems: diff (network efficiency; D27)
+\newcommand{\necAllSysFailIso}{0.829}% local criticality-screening score D_f, six metrics pooled over the 90 cases: I (network efficiency; D27)
+\newcommand{\necAllSysFailConn}{0.804}% local criticality-screening score D_f, six metrics pooled over the 90 cases: C (network efficiency; D27)
+\newcommand{\necAllSysFailDiff}{\ensuremath{-}0.024}% local criticality-screening score D_f, six metrics pooled over the 90 cases: diff (network efficiency; D27)
+\newcommand{\necAllSysFailRel}{\ensuremath{-}3.0}% local criticality-screening score D_f, six metrics pooled over the 90 cases: ratioOfMeans (network efficiency; D27)
+\newcommand{\necAllSysFailMedian}{\ensuremath{-}1.8}% local criticality-screening score D_f, six metrics pooled over the 90 cases: median (network efficiency; D27)
+\newcommand{\necAllSysFailDiffUrban}{\ensuremath{-}0.032}% local criticality-screening score D_f, six metrics pooled over the urban systems: diff (network efficiency; D27)
+\newcommand{\necAllSysFailDiffRegional}{\ensuremath{-}0.018}% local criticality-screening score D_f, six metrics pooled over the regional systems: diff (network efficiency; D27)
+\newcommand{\necAllSysFailDiffIntercity}{\ensuremath{-}0.025}% local criticality-screening score D_f, six metrics pooled over the intercity systems: diff (network efficiency; D27)
+\newcommand{\necGccAllCorrRecIso}{0.816}% corridor recovery score rho_r, six metrics pooled over the 90 cases: I (giant component; D27)
+\newcommand{\necGccAllCorrRecConn}{0.926}% corridor recovery score rho_r, six metrics pooled over the 90 cases: C (giant component; D27)
+\newcommand{\necGccAllCorrRecDiff}{0.110}% corridor recovery score rho_r, six metrics pooled over the 90 cases: diff (giant component; D27)
+\newcommand{\necGccAllCorrRecRel}{13.4}% corridor recovery score rho_r, six metrics pooled over the 90 cases: ratioOfMeans (giant component; D27)
+\newcommand{\necGccAllCorrRecDiffUrban}{0.123}% corridor recovery score rho_r, six metrics pooled over the urban systems: diff (giant component; D27)
+\newcommand{\necGccAllCorrRecRelUrban}{15.2}% corridor recovery score rho_r, six metrics pooled over the urban systems: ratioOfMeans (giant component; D27)
+\newcommand{\necGccAllCorrRecDiffRegional}{0.107}% corridor recovery score rho_r, six metrics pooled over the regional systems: diff (giant component; D27)
+\newcommand{\necGccAllCorrRecRelRegional}{12.8}% corridor recovery score rho_r, six metrics pooled over the regional systems: ratioOfMeans (giant component; D27)
+\newcommand{\necGccAllCorrRecDiffIntercity}{0.055}% corridor recovery score rho_r, six metrics pooled over the intercity systems: diff (giant component; D27)
+\newcommand{\necGccAllCorrRecRelIntercity}{7.6}% corridor recovery score rho_r, six metrics pooled over the intercity systems: ratioOfMeans (giant component; D27)
+\newcommand{\necGccAllCorrFailIso}{0.180}% corridor criticality-screening score D_f, six metrics pooled over the 90 cases: I (giant component; D27)
+\newcommand{\necGccAllCorrFailConn}{0.235}% corridor criticality-screening score D_f, six metrics pooled over the 90 cases: C (giant component; D27)
+\newcommand{\necGccAllCorrFailDiff}{0.055}% corridor criticality-screening score D_f, six metrics pooled over the 90 cases: diff (giant component; D27)
+\newcommand{\necGccAllCorrFailRel}{30.4}% corridor criticality-screening score D_f, six metrics pooled over the 90 cases: ratioOfMeans (giant component; D27)
+\newcommand{\necGccAllCorrFailDiffUrban}{0.086}% corridor criticality-screening score D_f, six metrics pooled over the urban systems: diff (giant component; D27)
+\newcommand{\necGccAllCorrFailRelUrban}{53.3}% corridor criticality-screening score D_f, six metrics pooled over the urban systems: ratioOfMeans (giant component; D27)
+\newcommand{\necGccAllCorrFailDiffRegional}{0.035}% corridor criticality-screening score D_f, six metrics pooled over the regional systems: diff (giant component; D27)
+\newcommand{\necGccAllCorrFailRelRegional}{22.9}% corridor criticality-screening score D_f, six metrics pooled over the regional systems: ratioOfMeans (giant component; D27)
+\newcommand{\necGccAllCorrFailDiffIntercity}{0.024}% corridor criticality-screening score D_f, six metrics pooled over the intercity systems: diff (giant component; D27)
+\newcommand{\necGccAllCorrFailRelIntercity}{4.8}% corridor criticality-screening score D_f, six metrics pooled over the intercity systems: ratioOfMeans (giant component; D27)
+\newcommand{\necGccAllCorrFailGainUrban}{169.1}% corridor D_f, six metrics pooled over the urban systems: mean of the per-case relative changes, Rev1's statistic kept for continuity (%; giant component)
+\newcommand{\necGccAllCorrFailGainRegional}{82.8}% corridor D_f, six metrics pooled over the regional systems: mean of the per-case relative changes, Rev1's statistic kept for continuity (%; giant component)
+\newcommand{\necGccAllCorrFailGainIntercity}{5.0}% corridor D_f, six metrics pooled over the intercity systems: mean of the per-case relative changes, Rev1's statistic kept for continuity (%; giant component)
+\newcommand{\necGccAllSysRecIso}{0.406}% local recovery score rho_r, six metrics pooled over the 90 cases: I (giant component; D27)
+\newcommand{\necGccAllSysRecConn}{0.350}% local recovery score rho_r, six metrics pooled over the 90 cases: C (giant component; D27)
+\newcommand{\necGccAllSysRecDiff}{\ensuremath{-}0.056}% local recovery score rho_r, six metrics pooled over the 90 cases: diff (giant component; D27)
+\newcommand{\necGccAllSysRecRel}{\ensuremath{-}13.9}% local recovery score rho_r, six metrics pooled over the 90 cases: ratioOfMeans (giant component; D27)
+\newcommand{\necGccAllSysRecDiffUrban}{\ensuremath{-}0.056}% local recovery score rho_r, six metrics pooled over the urban systems: diff (giant component; D27)
+\newcommand{\necGccAllSysRecDiffRegional}{\ensuremath{-}0.064}% local recovery score rho_r, six metrics pooled over the regional systems: diff (giant component; D27)
+\newcommand{\necGccAllSysRecDiffIntercity}{0.009}% local recovery score rho_r, six metrics pooled over the intercity systems: diff (giant component; D27)
+\newcommand{\necGccAllSysFailIso}{0.839}% local criticality-screening score D_f, six metrics pooled over the 90 cases: I (giant component; D27)
+\newcommand{\necGccAllSysFailConn}{0.794}% local criticality-screening score D_f, six metrics pooled over the 90 cases: C (giant component; D27)
+\newcommand{\necGccAllSysFailDiff}{\ensuremath{-}0.045}% local criticality-screening score D_f, six metrics pooled over the 90 cases: diff (giant component; D27)
+\newcommand{\necGccAllSysFailRel}{\ensuremath{-}5.3}% local criticality-screening score D_f, six metrics pooled over the 90 cases: ratioOfMeans (giant component; D27)
+\newcommand{\necGccAllSysFailDiffUrban}{\ensuremath{-}0.051}% local criticality-screening score D_f, six metrics pooled over the urban systems: diff (giant component; D27)
+\newcommand{\necGccAllSysFailDiffRegional}{\ensuremath{-}0.044}% local criticality-screening score D_f, six metrics pooled over the regional systems: diff (giant component; D27)
+\newcommand{\necGccAllSysFailDiffIntercity}{\ensuremath{-}0.016}% local criticality-screening score D_f, six metrics pooled over the intercity systems: diff (giant component; D27)
+\newcommand{\necAccAllCorrRecIso}{0.918}% corridor recovery score rho_r, six metrics pooled over the 90 cases: I (demand-weighted accessibility; D27)
+\newcommand{\necAccAllCorrRecConn}{0.951}% corridor recovery score rho_r, six metrics pooled over the 90 cases: C (demand-weighted accessibility; D27)
+\newcommand{\necAccAllCorrRecDiff}{0.033}% corridor recovery score rho_r, six metrics pooled over the 90 cases: diff (demand-weighted accessibility; D27)
+\newcommand{\necAccAllCorrFailIso}{0.092}% corridor criticality-screening score D_f, six metrics pooled over the 90 cases: I (demand-weighted accessibility; D27)
+\newcommand{\necAccAllCorrFailConn}{0.118}% corridor criticality-screening score D_f, six metrics pooled over the 90 cases: C (demand-weighted accessibility; D27)
+\newcommand{\necAccAllCorrFailDiff}{0.026}% corridor criticality-screening score D_f, six metrics pooled over the 90 cases: diff (demand-weighted accessibility; D27)
+\newcommand{\necAccAllSysRecIso}{0.426}% local recovery score rho_r, six metrics pooled over the 90 cases: I (demand-weighted accessibility; D27)
+\newcommand{\necAccAllSysRecConn}{0.481}% local recovery score rho_r, six metrics pooled over the 90 cases: C (demand-weighted accessibility; D27)
+\newcommand{\necAccAllSysRecDiff}{0.054}% local recovery score rho_r, six metrics pooled over the 90 cases: diff (demand-weighted accessibility; D27)
+\newcommand{\necAccAllSysFailIso}{0.786}% local criticality-screening score D_f, six metrics pooled over the 90 cases: I (demand-weighted accessibility; D27)
+\newcommand{\necAccAllSysFailConn}{0.805}% local criticality-screening score D_f, six metrics pooled over the 90 cases: C (demand-weighted accessibility; D27)
+\newcommand{\necAccAllSysFailDiff}{0.019}% local criticality-screening score D_f, six metrics pooled over the 90 cases: diff (demand-weighted accessibility; D27)
+\newcommand{\necAllCorrRecDiffMin}{0.068}% smallest of the three scales' pooled corridor recovery score rho_r diff (efficiency)
+\newcommand{\necAllCorrRecDiffMax}{0.137}% largest of the three scales' pooled corridor recovery score rho_r diff (efficiency)
+\newcommand{\necAllCorrRecRelMin}{10.3}% smallest of the three scales' pooled corridor recovery score rho_r ratioOfMeans (efficiency)
+\newcommand{\necAllCorrRecRelMax}{17.8}% largest of the three scales' pooled corridor recovery score rho_r ratioOfMeans (efficiency)
+\newcommand{\necAllCorrFailDiffMin}{0.032}% smallest of the three scales' pooled corridor criticality-screening score D_f diff (efficiency)
+\newcommand{\necAllCorrFailDiffMax}{0.083}% largest of the three scales' pooled corridor criticality-screening score D_f diff (efficiency)
+\newcommand{\necAllCorrFailRelMin}{5.4}% smallest of the three scales' pooled corridor criticality-screening score D_f ratioOfMeans (efficiency)
+\newcommand{\necAllCorrFailRelMax}{39.5}% largest of the three scales' pooled corridor criticality-screening score D_f ratioOfMeans (efficiency)
+\newcommand{\necAllCorrRecDiffNode}{0.137}% station-weighted difference of the corridor recovery score rho_r, six metrics pooled (efficiency)
+\newcommand{\necAllCorrRecDiffRider}{0.118}% ridership-weighted difference of the corridor recovery score rho_r, six metrics pooled (efficiency)
+\newcommand{\necAllCorrFailDiffNode}{0.064}% station-weighted difference of the corridor criticality-screening score D_f, six metrics pooled (efficiency)
+\newcommand{\necAllCorrFailDiffRider}{0.085}% ridership-weighted difference of the corridor criticality-screening score D_f, six metrics pooled (efficiency)
+\newcommand{\necAllSysRecDiffNode}{\ensuremath{-}0.044}% station-weighted difference of the local recovery score rho_r, six metrics pooled (efficiency)
+\newcommand{\necAllSysRecDiffRider}{\ensuremath{-}0.050}% ridership-weighted difference of the local recovery score rho_r, six metrics pooled (efficiency)
+\newcommand{\necAllSysFailDiffNode}{\ensuremath{-}0.013}% station-weighted difference of the local criticality-screening score D_f, six metrics pooled (efficiency)
+\newcommand{\necAllSysFailDiffRider}{\ensuremath{-}0.010}% ridership-weighted difference of the local criticality-screening score D_f, six metrics pooled (efficiency)
+\newcommand{\necMeasuresAgreeMin}{0.2}% smallest difference between the four RWBC relative changes under network efficiency and under the giant component (percentage points)
+\newcommand{\necMeasuresAgreeMax}{4.2}% largest difference between the four RWBC relative changes under the two performance measures (percentage points)
+\newcommand{\necSmallIsoBaselineCases}{18}% system-metric cases whose isolated corridor D_f is below 0.05 (efficiency)
+\newcommand{\necGccSmallIsoBaselineCases}{21}% system-metric cases whose isolated corridor D_f is below 0.05 (giant component)
+\newcommand{\necDegreeCorrRecDiff}{0.140}% Degree: difference of the corridor recovery score rho_r, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necDegreeCorrFailDiff}{0.071}% Degree: difference of the corridor criticality-screening score D_f, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necDegreeSysRecDiff}{\ensuremath{-}0.015}% Degree: difference of the local recovery score rho_r, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necDegreeSysFailDiff}{\ensuremath{-}0.033}% Degree: difference of the local criticality-screening score D_f, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necClosenessCorrRecDiff}{0.110}% Closeness: difference of the corridor recovery score rho_r, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necClosenessCorrFailDiff}{0.054}% Closeness: difference of the corridor criticality-screening score D_f, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necClosenessSysRecDiff}{\ensuremath{-}0.044}% Closeness: difference of the local recovery score rho_r, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necClosenessSysFailDiff}{\ensuremath{-}0.052}% Closeness: difference of the local criticality-screening score D_f, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necEfficiencyLossCorrRecDiff}{0.148}% Efficiency: difference of the corridor recovery score rho_r, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necEfficiencyLossCorrFailDiff}{0.083}% Efficiency: difference of the corridor criticality-screening score D_f, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necEfficiencyLossSysRecDiff}{\ensuremath{-}0.085}% Efficiency: difference of the local recovery score rho_r, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necEfficiencyLossSysFailDiff}{\ensuremath{-}0.017}% Efficiency: difference of the local criticality-screening score D_f, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necBetweennessCorrRecDiff}{0.153}% Betweenness: difference of the corridor recovery score rho_r, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necBetweennessCorrFailDiff}{0.085}% Betweenness: difference of the corridor criticality-screening score D_f, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necBetweennessSysRecDiff}{\ensuremath{-}0.095}% Betweenness: difference of the local recovery score rho_r, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necBetweennessSysFailDiff}{\ensuremath{-}0.012}% Betweenness: difference of the local criticality-screening score D_f, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necDomirankCorrRecDiff}{0.056}% DomiRank: difference of the corridor recovery score rho_r, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necDomirankCorrFailDiff}{0.042}% DomiRank: difference of the corridor criticality-screening score D_f, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necDomirankSysRecDiff}{0.015}% DomiRank: difference of the local recovery score rho_r, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necDomirankSysFailDiff}{\ensuremath{-}0.028}% DomiRank: difference of the local criticality-screening score D_f, connected minus isolated, mean over the systems (efficiency)
+\newcommand{\necDomirankBestSysFailConn}{14}% systems whose highest local D_f under the connected lens comes from DomiRank (efficiency)
+\newcommand{\necDomirankBestSysFailIso}{14}% systems whose highest local D_f under the isolated lens comes from DomiRank (efficiency)
+\newcommand{\necGccDomirankBestSysFailConn}{10}% systems whose highest local D_f under the connected lens comes from DomiRank (gcc)
+\newcommand{\necGccDomirankBestSysFailIso}{11}% systems whose highest local D_f under the isolated lens comes from DomiRank (gcc)
+\newcommand{\necDomirankBestCorrFailConn}{3}% systems whose highest corridor D_f under the connected lens comes from DomiRank (efficiency)
+\newcommand{\necClosenessBestSysRecConn}{14}% systems whose highest local recovery score under the connected lens comes from closeness (efficiency)
+\newcommand{\necCases}{90}% system-metric cases per measure and phase (15 systems, six metrics)
+\newcommand{\necQuadEffRecBoth}{13}% cases in which both scopes improve, exact signs (network efficiency, recovery)
+\newcommand{\necQuadEffRecTrade}{74}% cases in which the corridor gains at a local loss, exact signs (network efficiency, recovery)
+\newcommand{\necQuadEffRecCorrGain}{87}% cases whose corridor score rises under the connected order (network efficiency, recovery, exact signs)
+\newcommand{\necQuadEffRecSysLoss}{76}% cases whose local score falls under the connected order (network efficiency, recovery, exact signs)
+\newcommand{\necRobustEffRecBoth}{12}% cases in which both scopes improve, counting only signs that hold under all 22 gravity models (D28 as amended; network efficiency, recovery)
+\newcommand{\necRobustEffRecTrade}{73}% cases in which the corridor gains at a local loss, counting only signs that hold under all 22 gravity models (D28 as amended; network efficiency, recovery)
+\newcommand{\necRobustEffRecReverse}{1}% cases in which the local scope gains at a corridor loss, counting only signs that hold under all 22 gravity models (D28 as amended; network efficiency, recovery)
+\newcommand{\necRobustEffRecDecline}{2}% cases in which both scopes decline, counting only signs that hold under all 22 gravity models (D28 as amended; network efficiency, recovery)
+\newcommand{\necRobustEffRecNot}{2}% cases with an outcome that a gravity model reverses, counted as no change (D28 as amended; network efficiency, recovery)
+\newcommand{\necRobustRwbcEffRecHeld}{13}% RWBC cases whose corridor and local signs hold under all 22 gravity models (network efficiency, recovery)
+\newcommand{\necQuadEffFailBoth}{21}% cases in which both scopes improve, exact signs (network efficiency, failure)
+\newcommand{\necQuadEffFailTrade}{68}% cases in which the corridor gains at a local loss, exact signs (network efficiency, failure)
+\newcommand{\necQuadEffFailCorrGain}{89}% cases whose corridor score rises under the connected order (network efficiency, failure, exact signs)
+\newcommand{\necQuadEffFailSysLoss}{69}% cases whose local score falls under the connected order (network efficiency, failure, exact signs)
+\newcommand{\necRobustEffFailBoth}{20}% cases in which both scopes improve, counting only signs that hold under all 22 gravity models (D28 as amended; network efficiency, failure)
+\newcommand{\necRobustEffFailTrade}{66}% cases in which the corridor gains at a local loss, counting only signs that hold under all 22 gravity models (D28 as amended; network efficiency, failure)
+\newcommand{\necRobustEffFailReverse}{0}% cases in which the local scope gains at a corridor loss, counting only signs that hold under all 22 gravity models (D28 as amended; network efficiency, failure)
+\newcommand{\necRobustEffFailDecline}{1}% cases in which both scopes decline, counting only signs that hold under all 22 gravity models (D28 as amended; network efficiency, failure)
+\newcommand{\necRobustEffFailNot}{3}% cases with an outcome that a gravity model reverses, counted as no change (D28 as amended; network efficiency, failure)
+\newcommand{\necRobustRwbcEffFailHeld}{12}% RWBC cases whose corridor and local signs hold under all 22 gravity models (network efficiency, failure)
+\newcommand{\necQuadGccRecBoth}{14}% cases in which both scopes improve, exact signs (giant component, recovery)
+\newcommand{\necQuadGccRecTrade}{71}% cases in which the corridor gains at a local loss, exact signs (giant component, recovery)
+\newcommand{\necQuadGccRecCorrGain}{88}% cases whose corridor score rises under the connected order (giant component, recovery, exact signs)
+\newcommand{\necQuadGccRecSysLoss}{72}% cases whose local score falls under the connected order (giant component, recovery, exact signs)
+\newcommand{\necRobustGccRecBoth}{14}% cases in which both scopes improve, counting only signs that hold under all 22 gravity models (D28 as amended; giant component, recovery)
+\newcommand{\necRobustGccRecTrade}{69}% cases in which the corridor gains at a local loss, counting only signs that hold under all 22 gravity models (D28 as amended; giant component, recovery)
+\newcommand{\necRobustGccRecReverse}{1}% cases in which the local scope gains at a corridor loss, counting only signs that hold under all 22 gravity models (D28 as amended; giant component, recovery)
+\newcommand{\necRobustGccRecDecline}{1}% cases in which both scopes decline, counting only signs that hold under all 22 gravity models (D28 as amended; giant component, recovery)
+\newcommand{\necRobustGccRecNot}{2}% cases with an outcome that a gravity model reverses, counted as no change (D28 as amended; giant component, recovery)
+\newcommand{\necRobustRwbcGccRecHeld}{13}% RWBC cases whose corridor and local signs hold under all 22 gravity models (giant component, recovery)
+\newcommand{\necQuadGccFailBoth}{14}% cases in which both scopes improve, exact signs (giant component, failure)
+\newcommand{\necQuadGccFailTrade}{70}% cases in which the corridor gains at a local loss, exact signs (giant component, failure)
+\newcommand{\necQuadGccFailCorrGain}{84}% cases whose corridor score rises under the connected order (giant component, failure, exact signs)
+\newcommand{\necQuadGccFailSysLoss}{76}% cases whose local score falls under the connected order (giant component, failure, exact signs)
+\newcommand{\necRobustGccFailBoth}{12}% cases in which both scopes improve, counting only signs that hold under all 22 gravity models (D28 as amended; giant component, failure)
+\newcommand{\necRobustGccFailTrade}{70}% cases in which the corridor gains at a local loss, counting only signs that hold under all 22 gravity models (D28 as amended; giant component, failure)
+\newcommand{\necRobustGccFailReverse}{0}% cases in which the local scope gains at a corridor loss, counting only signs that hold under all 22 gravity models (D28 as amended; giant component, failure)
+\newcommand{\necRobustGccFailDecline}{6}% cases in which both scopes decline, counting only signs that hold under all 22 gravity models (D28 as amended; giant component, failure)
+\newcommand{\necRobustGccFailNot}{2}% cases with an outcome that a gravity model reverses, counted as no change (D28 as amended; giant component, failure)
+\newcommand{\necRobustRwbcGccFailHeld}{13}% RWBC cases whose corridor and local signs hold under all 22 gravity models (giant component, failure)
+\newcommand{\necQuadAccRecBoth}{46}% cases in which both scopes improve, exact signs (demand-weighted accessibility, recovery)
+\newcommand{\necQuadAccRecTrade}{31}% cases in which the corridor gains at a local loss, exact signs (demand-weighted accessibility, recovery)
+\newcommand{\necQuadAccRecCorrGain}{77}% cases whose corridor score rises under the connected order (demand-weighted accessibility, recovery, exact signs)
+\newcommand{\necQuadAccRecSysLoss}{44}% cases whose local score falls under the connected order (demand-weighted accessibility, recovery, exact signs)
+\newcommand{\necRobustAccRecBoth}{37}% cases in which both scopes improve, counting only signs that hold under all 22 gravity models (D28 as amended; demand-weighted accessibility, recovery)
+\newcommand{\necRobustAccRecTrade}{19}% cases in which the corridor gains at a local loss, counting only signs that hold under all 22 gravity models (D28 as amended; demand-weighted accessibility, recovery)
+\newcommand{\necRobustAccRecReverse}{0}% cases in which the local scope gains at a corridor loss, counting only signs that hold under all 22 gravity models (D28 as amended; demand-weighted accessibility, recovery)
+\newcommand{\necRobustAccRecDecline}{5}% cases in which both scopes decline, counting only signs that hold under all 22 gravity models (D28 as amended; demand-weighted accessibility, recovery)
+\newcommand{\necRobustAccRecNot}{29}% cases with an outcome that a gravity model reverses, counted as no change (D28 as amended; demand-weighted accessibility, recovery)
+\newcommand{\necRobustRwbcAccRecHeld}{8}% RWBC cases whose corridor and local signs hold under all 22 gravity models (demand-weighted accessibility, recovery)
+\newcommand{\necQuadAccFailBoth}{55}% cases in which both scopes improve, exact signs (demand-weighted accessibility, failure)
+\newcommand{\necQuadAccFailTrade}{24}% cases in which the corridor gains at a local loss, exact signs (demand-weighted accessibility, failure)
+\newcommand{\necQuadAccFailCorrGain}{79}% cases whose corridor score rises under the connected order (demand-weighted accessibility, failure, exact signs)
+\newcommand{\necQuadAccFailSysLoss}{30}% cases whose local score falls under the connected order (demand-weighted accessibility, failure, exact signs)
+\newcommand{\necRobustAccFailBoth}{28}% cases in which both scopes improve, counting only signs that hold under all 22 gravity models (D28 as amended; demand-weighted accessibility, failure)
+\newcommand{\necRobustAccFailTrade}{16}% cases in which the corridor gains at a local loss, counting only signs that hold under all 22 gravity models (D28 as amended; demand-weighted accessibility, failure)
+\newcommand{\necRobustAccFailReverse}{1}% cases in which the local scope gains at a corridor loss, counting only signs that hold under all 22 gravity models (D28 as amended; demand-weighted accessibility, failure)
+\newcommand{\necRobustAccFailDecline}{1}% cases in which both scopes decline, counting only signs that hold under all 22 gravity models (D28 as amended; demand-weighted accessibility, failure)
+\newcommand{\necRobustAccFailNot}{44}% cases with an outcome that a gravity model reverses, counted as no change (D28 as amended; demand-weighted accessibility, failure)
+\newcommand{\necRobustRwbcAccFailHeld}{8}% RWBC cases whose corridor and local signs hold under all 22 gravity models (demand-weighted accessibility, failure)
+\newcommand{\necQuadEffRecBothRwbc}{3}% RWBC systems in which both scopes improve, exact signs (efficiency, recovery)
+\newcommand{\necRobustEffRecBothRwbc}{2}% RWBC systems in which both scopes improve, signs robust to the gravity model (efficiency, recovery)
+\newcommand{\necQuadEffRecTradeRwbc}{12}% RWBC systems in which the corridor gains at a local loss, exact signs (efficiency, recovery)
+\newcommand{\necRobustEffRecTradeRwbc}{11}% RWBC systems in which the corridor gains at a local loss, signs robust to the gravity model (efficiency, recovery)
+\newcommand{\necQuadEffFailBothRwbc}{8}% RWBC systems in which both scopes improve, exact signs (efficiency, failure)
+\newcommand{\necRobustEffFailBothRwbc}{7}% RWBC systems in which both scopes improve, signs robust to the gravity model (efficiency, failure)
+\newcommand{\necQuadEffFailTradeRwbc}{7}% RWBC systems in which the corridor gains at a local loss, exact signs (efficiency, failure)
+\newcommand{\necRobustEffFailTradeRwbc}{5}% RWBC systems in which the corridor gains at a local loss, signs robust to the gravity model (efficiency, failure)
+\newcommand{\necDecCrossShareRec}{70}% share of the summed net change in corridor accessibility, connected minus isolated RWBC order, carried by cross trips (recovery, %)
+\newcommand{\necDecOwnShareRec}{10}% share of the summed net change in corridor accessibility, connected minus isolated RWBC order, carried by own trips (recovery, %)
+\newcommand{\necDecOtherShareRec}{19}% share of the summed net change in corridor accessibility, connected minus isolated RWBC order, carried by other trips (recovery, %)
+\newcommand{\necDecCrossShareFail}{80}% share of the summed net change in corridor accessibility, connected minus isolated RWBC order, carried by cross trips (failure, %)
+\newcommand{\necDecOwnShareFail}{4}% share of the summed net change in corridor accessibility, connected minus isolated RWBC order, carried by own trips (failure, %)
+\newcommand{\necDecOtherShareFail}{16}% share of the summed net change in corridor accessibility, connected minus isolated RWBC order, carried by other trips (failure, %)
+\newcommand{\necDecLirrRec}{21.6}% net change in corridor accessibility in recovery, connected minus isolated RWBC order, LIRR (% of A_G(0))
+\newcommand{\necDecNjtRec}{13.0}% net change in corridor accessibility in recovery, connected minus isolated RWBC order, NJ Transit (% of A_G(0))
+\newcommand{\necDecMnrRec}{10.5}% net change in corridor accessibility in recovery, connected minus isolated RWBC order, Metro-North (% of A_G(0))
+\newcommand{\necDecAmtrakRec}{7.9}% net change in corridor accessibility in recovery, connected minus isolated RWBC order, Amtrak (% of A_G(0))
+\newcommand{\necDecNycRec}{5.9}% net change in corridor accessibility in recovery, connected minus isolated RWBC order, NYC Subway (% of A_G(0))
+\newcommand{\necDecNetNegativeRec}{2}% systems whose net corridor accessibility change in recovery is negative (RWBC)
+\newcommand{\necDecOwnNegativeRec}{4}% systems whose own trips lose corridor accessibility in recovery (RWBC)
+\newcommand{\necDecNetPositiveRecAll}{77}% cases (six metrics) in which corridor accessibility gains in recovery under the connected order
+\newcommand{\necDecNetPositiveFailAll}{79}% cases (six metrics) in which the connected order removes corridor accessibility faster in failure (higher D_f)
+\newcommand{\necDecLocalAgree}{139}% cases (both phases, six metrics) in which the system's own trips change in the same direction on the corridor and on S^k with isolated demand
+\newcommand{\necDecLocalCases}{180}% cases compared by the local check (both phases, six metrics)
+\newcommand{\necGravThetaMin}{0.5}% smallest theta of the gravity runs
+\newcommand{\necGravThetaMax}{3.0}% largest theta of the gravity runs
+\newcommand{\necGravThetaStep}{0.25}% step between the thetas of the gravity runs
+\newcommand{\necGravSpecs}{22}% gravity models of the sensitivity analysis
+\newcommand{\necGravPowerMeanCostMax}{15.26}% max trip-weighted mean network cost of the corridor's modeled trips, power runs
+\newcommand{\necGravPowerMeanCostMin}{2.78}% min trip-weighted mean network cost of the corridor's modeled trips, power runs
+\newcommand{\necGravExpMeanCostMax}{16.13}% max trip-weighted mean network cost of the corridor's modeled trips, exponential runs
+\newcommand{\necGravExpMeanCostMin}{11.66}% min trip-weighted mean network cost of the corridor's modeled trips, exponential runs
+\newcommand{\necGravCrossShareMin}{29.9}% min cross-system share of the corridor's modeled trips over the runs (%; Rev1's labelling rule, D21)
+\newcommand{\necGravSharedCrossShareMin}{7.1}% min cross-system share over the runs (%; the reported shared-system rule, D21)
+\newcommand{\necGravCrossShareMax}{63.6}% max cross-system share of the corridor's modeled trips over the runs (%; Rev1's labelling rule, D21)
+\newcommand{\necGravSharedCrossShareMax}{48.3}% max cross-system share over the runs (%; the reported shared-system rule, D21)
+\newcommand{\necGravSpearmanConnBase}{0.990}% RWBC spearmanC0 with the baseline, mean over the 21 other gravity models and the systems
+\newcommand{\necGravSpearmanConnMin}{0.934}% min over the 21 other gravity models of the mean over the systems of RWBC spearmanC0
+\newcommand{\necGravSpearmanConnMax}{0.999}% max over the 21 other gravity models of the mean over the systems of RWBC spearmanC0
+\newcommand{\necGravOverlapConnBase}{96.5}% RWBC overlapC0 with the baseline, mean over the 21 other gravity models and the systems
+\newcommand{\necGravOverlapConnMin}{90.7}% min over the 21 other gravity models of the mean over the systems of RWBC overlapC0
+\newcommand{\necGravOverlapConnMax}{99.3}% max over the 21 other gravity models of the mean over the systems of RWBC overlapC0
+\newcommand{\necGravSpearmanIsoBase}{0.975}% RWBC spearmanI0 with the baseline, mean over the 21 other gravity models and the systems
+\newcommand{\necGravSpearmanIsoMin}{0.882}% min over the 21 other gravity models of the mean over the systems of RWBC spearmanI0
+\newcommand{\necGravSpearmanIsoMax}{0.997}% max over the 21 other gravity models of the mean over the systems of RWBC spearmanI0
+\newcommand{\necGravOverlapIsoBase}{89.0}% RWBC overlapI0 with the baseline, mean over the 21 other gravity models and the systems
+\newcommand{\necGravOverlapIsoMin}{76.7}% min over the 21 other gravity models of the mean over the systems of RWBC overlapI0
+\newcommand{\necGravOverlapIsoMax}{95.3}% max over the 21 other gravity models of the mean over the systems of RWBC overlapI0
+\newcommand{\necGravSpearmanIsoConnMin}{0.492}% min over the 21 other gravity models of the mean over the systems of RWBC spearmanIC
+\newcommand{\necGravSpearmanIsoConnMax}{0.519}% max over the 21 other gravity models of the mean over the systems of RWBC spearmanIC
+\newcommand{\necGravOverlapIsoConnMin}{50.7}% min over the 21 other gravity models of the mean over the systems of RWBC overlapIC
+\newcommand{\necGravOverlapIsoConnMax}{53.3}% max over the 21 other gravity models of the mean over the systems of RWBC overlapIC
+\newcommand{\necGravCorrRecConnMin}{0.9184}% min over the 22 gravity models of the mean corridor recovery score rho_r, connected RWBC order
+\newcommand{\necGravCorrRecConnMax}{0.9200}% max over the 22 gravity models of the mean corridor recovery score rho_r, connected RWBC order
+\newcommand{\necGravCorrRecConnMaxChange}{0.00114}% largest change, against the baseline, of the 15-system mean corridor recovery score rho_r, connected RWBC order
+\newcommand{\necGravCorrFailConnMin}{0.3037}% min over the 22 gravity models of the mean corridor criticality-screening score D_f, connected RWBC order
+\newcommand{\necGravCorrFailConnMax}{0.3053}% max over the 22 gravity models of the mean corridor criticality-screening score D_f, connected RWBC order
+\newcommand{\necGravCorrFailConnMaxChange}{0.00081}% largest change, against the baseline, of the 15-system mean corridor criticality-screening score D_f, connected RWBC order
+\newcommand{\necGravCorrRecIsoMin}{0.7682}% min over the 22 gravity models of the mean corridor recovery score rho_r, isolated RWBC order
+\newcommand{\necGravCorrRecIsoMax}{0.7697}% max over the 22 gravity models of the mean corridor recovery score rho_r, isolated RWBC order
+\newcommand{\necGravCorrRecIsoMaxChange}{0.00114}% largest change, against the baseline, of the 15-system mean corridor recovery score rho_r, isolated RWBC order
+\newcommand{\necGravCorrFailIsoMin}{0.2252}% min over the 22 gravity models of the mean corridor criticality-screening score D_f, isolated RWBC order
+\newcommand{\necGravCorrFailIsoMax}{0.2309}% max over the 22 gravity models of the mean corridor criticality-screening score D_f, isolated RWBC order
+\newcommand{\necGravCorrFailIsoMaxChange}{0.00445}% largest change, against the baseline, of the 15-system mean corridor criticality-screening score D_f, isolated RWBC order
+\newcommand{\necGravDgMeanMaxChange}{0.0038}% largest change, against the baseline, of the 15-system mean dG over the gravity models and both phases (RWBC; network efficiency)
+\newcommand{\necGravDgCaseMaxChange}{0.064}% largest change, against the baseline, of a single case's dG over the gravity models and both phases (RWBC; network efficiency)
+\newcommand{\necGravDsMeanMaxChange}{0.0420}% largest change, against the baseline, of the 15-system mean dS over the gravity models and both phases (RWBC; network efficiency)
+\newcommand{\necGravDsCaseMaxChange}{0.078}% largest change, against the baseline, of a single case's dS over the gravity models and both phases (RWBC; network efficiency)
+\newcommand{\necAccGravDgMeanMaxChange}{0.0433}% largest change, against the baseline, of the 15-system mean dG over the gravity models and both phases (RWBC; accessibility)
+\newcommand{\necAccGravDgCaseMaxChange}{0.130}% largest change, against the baseline, of a single case's dG over the gravity models and both phases (RWBC; accessibility)
+\newcommand{\necAccGravDsMeanMaxChange}{0.0443}% largest change, against the baseline, of the 15-system mean dS over the gravity models and both phases (RWBC; accessibility)
+\newcommand{\necAccGravDsCaseMaxChange}{0.193}% largest change, against the baseline, of a single case's dS over the gravity models and both phases (RWBC; accessibility)
+\newcommand{\necTauMax}{8}% largest transfer penalty tau (cost units)
+\newcommand{\necTauMinutesUrbanMin}{1.36}% minutes per cost unit of tau, min over the urban systems (D38)
+\newcommand{\necTauTwoMinutesUrbanMin}{2.7}% tau = 2 in minutes, min over the urban systems (D38)
+\newcommand{\necTauEightMinutesUrbanMin}{10.9}% tau = 8 in minutes, min over the urban systems (D38)
+\newcommand{\necTauMinutesUrbanMax}{3.63}% minutes per cost unit of tau, max over the urban systems (D38)
+\newcommand{\necTauTwoMinutesUrbanMax}{7.3}% tau = 2 in minutes, max over the urban systems (D38)
+\newcommand{\necTauEightMinutesUrbanMax}{29.0}% tau = 8 in minutes, max over the urban systems (D38)
+\newcommand{\necTauMinutesRegionalMin}{2.10}% minutes per cost unit of tau, min over the regional systems (D38)
+\newcommand{\necTauTwoMinutesRegionalMin}{4.2}% tau = 2 in minutes, min over the regional systems (D38)
+\newcommand{\necTauEightMinutesRegionalMin}{16.8}% tau = 8 in minutes, min over the regional systems (D38)
+\newcommand{\necTauMinutesRegionalMax}{11.29}% minutes per cost unit of tau, max over the regional systems (D38)
+\newcommand{\necTauTwoMinutesRegionalMax}{22.6}% tau = 2 in minutes, max over the regional systems (D38)
+\newcommand{\necTauEightMinutesRegionalMax}{90.3}% tau = 8 in minutes, max over the regional systems (D38)
+\newcommand{\necTauMinutesIntercity}{10.30}% minutes per cost unit of tau, min over the intercity systems (D38)
+\newcommand{\necTauTwoMinutesIntercity}{20.6}% tau = 2 in minutes, min over the intercity systems (D38)
+\newcommand{\necTauEightMinutesIntercity}{82.4}% tau = 8 in minutes, min over the intercity systems (D38)
+\newcommand{\necTauOneCrossShare}{26.0}% cross-system share of the corridor's modeled trips at tau = 1 (%; D21)
+\newcommand{\necTauTwoCrossShare}{24.8}% cross-system share of the corridor's modeled trips at tau = 2 (%; D21)
+\newcommand{\necTauFourCrossShare}{22.5}% cross-system share of the corridor's modeled trips at tau = 4 (%; D21)
+\newcommand{\necTauEightCrossShare}{19.0}% cross-system share of the corridor's modeled trips at tau = 8 (%; D21)
+\newcommand{\necTauEightCrossShareRevOneRule}{41.0}% cross-system share at tau = 8 under Rev1's labelling rule (%)
+\newcommand{\necTauTwoEffIntactRel}{0.842}% intact corridor efficiency at tau = 2 relative to tau = 0
+\newcommand{\necTauTwoAccessIntactRel}{1.036}% intact corridor accessibility A_G(0) at tau = 2 relative to tau = 0 (demand re-solved, D6)
+\newcommand{\necTauTwoMeanTripCost}{11.03}% trip-weighted mean network cost of the modeled trips at tau = 2
+\newcommand{\necTauTwoRwbcSpearmanConn}{0.939}% Spearman correlation of the connected RWBC ranking at tau = 2 with the baseline's, mean over the systems
+\newcommand{\necTauTwoRwbcOverlapIsoConn}{57.2}% isolated-connected RWBC top-ten overlap at tau = 2, mean over the systems (%)
+\newcommand{\necTauTwoRwbcSpearmanIsoConn}{0.574}% isolated-connected RWBC Spearman correlation at tau = 2, mean over the systems
+\newcommand{\necTauTwoCellsBelow}{7}% system-metric cells (the four tau-dependent metrics) whose connected ranking at tau = 2 has a Spearman correlation below 0.9 with the baseline's
+\newcommand{\necTauEightEffIntactRel}{0.651}% intact corridor efficiency at tau = 8 relative to tau = 0
+\newcommand{\necTauEightAccessIntactRel}{1.132}% intact corridor accessibility A_G(0) at tau = 8 relative to tau = 0 (demand re-solved, D6)
+\newcommand{\necTauEightMeanTripCost}{12.29}% trip-weighted mean network cost of the modeled trips at tau = 8
+\newcommand{\necTauEightRwbcSpearmanConn}{0.887}% Spearman correlation of the connected RWBC ranking at tau = 8 with the baseline's, mean over the systems
+\newcommand{\necTauEightRwbcOverlapIsoConn}{61.0}% isolated-connected RWBC top-ten overlap at tau = 8, mean over the systems (%)
+\newcommand{\necTauEightRwbcSpearmanIsoConn}{0.656}% isolated-connected RWBC Spearman correlation at tau = 8, mean over the systems
+\newcommand{\necTauEightCellsBelow}{21}% system-metric cells (the four tau-dependent metrics) whose connected ranking at tau = 8 has a Spearman correlation below 0.9 with the baseline's
+\newcommand{\necBaseMeanTripCost}{9.83}% trip-weighted mean network cost of the modeled trips at tau = 0
+\newcommand{\necTauEightSpearmanLayersMin}{0.85}% min over the tau-dependent metrics (closeness, efficiency loss, betweenness, RWBC) of the mean over the systems of the connected ranking's Spearman correlation at tau = 8 with the baseline's
+\newcommand{\necTauEightSpearmanCorridorMin}{0.86}% min over the tau-dependent metrics of the Spearman correlation over the corridor's stations of the connected values at tau = 8 with those at tau = 0 (row 46)
+\newcommand{\necTauEightSpearmanLayersMax}{0.90}% max over the tau-dependent metrics (closeness, efficiency loss, betweenness, RWBC) of the mean over the systems of the connected ranking's Spearman correlation at tau = 8 with the baseline's
+\newcommand{\necTauEightSpearmanCorridorMax}{0.95}% max over the tau-dependent metrics of the Spearman correlation over the corridor's stations of the connected values at tau = 8 with those at tau = 0 (row 46)
+\newcommand{\necTauTwoEffRecGain}{0.127}% mean over the 90 cases of the connected order's corridor gain dG in the recovery phase (network efficiency; run tau2)
+\newcommand{\necTauTwoEffFailGain}{0.068}% mean over the 90 cases of the connected order's corridor gain dG in the failure phase (network efficiency; run tau2)
+\newcommand{\necTauTwoGccRecGain}{0.111}% mean over the 90 cases of the connected order's corridor gain dG in the recovery phase (giant component; run tau2)
+\newcommand{\necTauTwoGccFailGain}{0.055}% mean over the 90 cases of the connected order's corridor gain dG in the failure phase (giant component; run tau2)
+\newcommand{\necTauTwoAccRecGain}{0.030}% mean over the 90 cases of the connected order's corridor gain dG in the recovery phase (demand-weighted accessibility; run tau2)
+\newcommand{\necTauTwoAccFailGain}{0.025}% mean over the 90 cases of the connected order's corridor gain dG in the failure phase (demand-weighted accessibility; run tau2)
+\newcommand{\necTauEightEffRecGain}{0.120}% mean over the 90 cases of the connected order's corridor gain dG in the recovery phase (network efficiency; run tau8)
+\newcommand{\necTauEightEffRecSignChanges}{0}% cases whose corridor gain dG changes sign against the baseline (network efficiency, recovery; run tau8)
+\newcommand{\necTauEightEffFailGain}{0.065}% mean over the 90 cases of the connected order's corridor gain dG in the failure phase (network efficiency; run tau8)
+\newcommand{\necTauEightEffFailSignChanges}{0}% cases whose corridor gain dG changes sign against the baseline (network efficiency, failure; run tau8)
+\newcommand{\necTauEightGccRecGain}{0.110}% mean over the 90 cases of the connected order's corridor gain dG in the recovery phase (giant component; run tau8)
+\newcommand{\necTauEightGccRecSignChanges}{0}% cases whose corridor gain dG changes sign against the baseline (giant component, recovery; run tau8)
+\newcommand{\necTauEightGccFailGain}{0.055}% mean over the 90 cases of the connected order's corridor gain dG in the failure phase (giant component; run tau8)
+\newcommand{\necTauEightGccFailSignChanges}{1}% cases whose corridor gain dG changes sign against the baseline (giant component, failure; run tau8)
+\newcommand{\necTauEightAccRecGain}{0.027}% mean over the 90 cases of the connected order's corridor gain dG in the recovery phase (demand-weighted accessibility; run tau8)
+\newcommand{\necTauEightAccRecSignChanges}{3}% cases whose corridor gain dG changes sign against the baseline (demand-weighted accessibility, recovery; run tau8)
+\newcommand{\necTauEightAccFailGain}{0.023}% mean over the 90 cases of the connected order's corridor gain dG in the failure phase (demand-weighted accessibility; run tau8)
+\newcommand{\necTauEightAccFailSignChanges}{2}% cases whose corridor gain dG changes sign against the baseline (demand-weighted accessibility, failure; run tau8)
+\newcommand{\necBoundEffRecGain}{0.126}% mean over the 90 cases of the connected order's corridor gain dG in the recovery phase (network efficiency; run largest_tau0)
+\newcommand{\necBoundEffRecSignChanges}{0}% cases whose corridor gain dG changes sign against the baseline (network efficiency, recovery; run largest_tau0)
+\newcommand{\necBoundEffFailGain}{0.069}% mean over the 90 cases of the connected order's corridor gain dG in the failure phase (network efficiency; run largest_tau0)
+\newcommand{\necBoundGccRecGain}{0.110}% mean over the 90 cases of the connected order's corridor gain dG in the recovery phase (giant component; run largest_tau0)
+\newcommand{\necBoundGccFailGain}{0.055}% mean over the 90 cases of the connected order's corridor gain dG in the failure phase (giant component; run largest_tau0)
+\newcommand{\necBoundAccRecGain}{0.023}% mean over the 90 cases of the connected order's corridor gain dG in the recovery phase (demand-weighted accessibility; run largest_tau0)
+\newcommand{\necBoundAccRecSignChanges}{1}% cases whose corridor gain dG changes sign against the baseline (demand-weighted accessibility, recovery; run largest_tau0)
+\newcommand{\necBoundAccFailGain}{0.017}% mean over the 90 cases of the connected order's corridor gain dG in the failure phase (demand-weighted accessibility; run largest_tau0)
+\newcommand{\necJointEffRecGain}{0.120}% mean over the 90 cases of the connected order's corridor gain dG in the recovery phase (network efficiency; run joint_tau8_largest)
+\newcommand{\necJointEffFailGain}{0.065}% mean over the 90 cases of the connected order's corridor gain dG in the failure phase (network efficiency; run joint_tau8_largest)
+\newcommand{\necJointAccRecGain}{0.017}% mean over the 90 cases of the connected order's corridor gain dG in the recovery phase (demand-weighted accessibility; run joint_tau8_largest)
+\newcommand{\necJointAccFailGain}{0.015}% mean over the 90 cases of the connected order's corridor gain dG in the failure phase (demand-weighted accessibility; run joint_tau8_largest)
+\newcommand{\necLayerEffRecGain}{0.0038}% mean over the 90 cases of the connected order's corridor gain dG in the recovery phase (network efficiency; run layer_tau0)
+\newcommand{\necLayerEffRecSignChanges}{42}% cases whose corridor gain dG changes sign against the baseline (network efficiency, recovery; run layer_tau0)
+\newcommand{\necLayerEffFailGain}{0.0079}% mean over the 90 cases of the connected order's corridor gain dG in the failure phase (network efficiency; run layer_tau0)
+\newcommand{\necLayerEffFailSignChanges}{13}% cases whose corridor gain dG changes sign against the baseline (network efficiency, failure; run layer_tau0)
+\newcommand{\necLayerGccRecGain}{0.0004}% mean over the 90 cases of the connected order's corridor gain dG in the recovery phase (giant component; run layer_tau0)
+\newcommand{\necLayerGccRecSignChanges}{69}% cases whose corridor gain dG changes sign against the baseline (giant component, recovery; run layer_tau0)
+\newcommand{\necLayerGccFailGain}{0.0039}% mean over the 90 cases of the connected order's corridor gain dG in the failure phase (giant component; run layer_tau0)
+\newcommand{\necLayerGccFailSignChanges}{26}% cases whose corridor gain dG changes sign against the baseline (giant component, failure; run layer_tau0)
+\newcommand{\necLayerAccRecGain}{0.0022}% mean over the 90 cases of the connected order's corridor gain dG in the recovery phase (demand-weighted accessibility; run layer_tau0)
+\newcommand{\necLayerAccRecSignChanges}{23}% cases whose corridor gain dG changes sign against the baseline (demand-weighted accessibility, recovery; run layer_tau0)
+\newcommand{\necLayerAccFailGain}{0.0013}% mean over the 90 cases of the connected order's corridor gain dG in the failure phase (demand-weighted accessibility; run layer_tau0)
+\newcommand{\necLayerAccFailSignChanges}{22}% cases whose corridor gain dG changes sign against the baseline (demand-weighted accessibility, failure; run layer_tau0)
+\newcommand{\necLayerTwoEffRecGain}{0.0021}% mean over the 90 cases of the connected order's corridor gain dG in the recovery phase (network efficiency; run layer_tau2)
+\newcommand{\necLayerTwoEffRecSignChanges}{58}% cases whose corridor gain dG changes sign against the baseline (network efficiency, recovery; run layer_tau2)
+\newcommand{\necLayerTwoEffFailGain}{0.0065}% mean over the 90 cases of the connected order's corridor gain dG in the failure phase (network efficiency; run layer_tau2)
+\newcommand{\necLayerTwoEffFailSignChanges}{17}% cases whose corridor gain dG changes sign against the baseline (network efficiency, failure; run layer_tau2)
+\newcommand{\necLayerTwoGccRecGain}{0.0003}% mean over the 90 cases of the connected order's corridor gain dG in the recovery phase (giant component; run layer_tau2)
+\newcommand{\necLayerTwoGccFailGain}{0.0039}% mean over the 90 cases of the connected order's corridor gain dG in the failure phase (giant component; run layer_tau2)
+\newcommand{\necLayerTwoAccRecGain}{0.0017}% mean over the 90 cases of the connected order's corridor gain dG in the recovery phase (demand-weighted accessibility; run layer_tau2)
+\newcommand{\necLayerTwoAccFailGain}{0.0006}% mean over the 90 cases of the connected order's corridor gain dG in the failure phase (demand-weighted accessibility; run layer_tau2)
+\newcommand{\necLayerRwbcCorrRecIso}{0.9320}% corridor recovery score rho_r under layer-only removal at tau = 0, isolated RWBC order, mean over the systems (efficiency)
+\newcommand{\necLayerRwbcCorrRecConn}{0.9357}% corridor recovery score rho_r under layer-only removal at tau = 0, connected RWBC order, mean over the systems (efficiency)
+\newcommand{\necLayerRwbcCorrFailIso}{0.1185}% corridor criticality-screening score D_f under layer-only removal at tau = 0, isolated RWBC order, mean over the systems (efficiency)
+\newcommand{\necLayerRwbcCorrFailConn}{0.1280}% corridor criticality-screening score D_f under layer-only removal at tau = 0, connected RWBC order, mean over the systems (efficiency)
+\newcommand{\necBoundStationsMulti}{96}% multi-system stations of the corridor graph
+\newcommand{\necBoundStationsChanged}{95}% multi-system stations whose ridership the complete-overlap bound changes (D17)
+\newcommand{\necBoundRemovedMillions}{178.2}% annual boardings the complete-overlap bound removes (millions)
+\newcommand{\necBoundTotalMillions}{2669.3}% annual boardings of the corridor under summed ridership (millions)
+\newcommand{\necBoundTotalAfterBillions}{2.491}% annual boardings under the complete-overlap bound (billions)
+\newcommand{\necBoundRemovedShare}{6.67}% share of the corridor's boardings the bound removes (%)
+\newcommand{\necBoundCrossShare}{28.5}% cross-system share of the modeled trips under the complete-overlap bound (%; D21)
+\newcommand{\necBoundAccessIntactChange}{\ensuremath{-}10.1}% change of the intact corridor accessibility A_G(0) under the complete-overlap bound (%)
+\newcommand{\necBoundRwbcSpearmanConnMin}{0.999}% smallest Spearman correlation over the systems of the connected RWBC ranking under the bound with the baseline's
+\newcommand{\necBoundRwbcListsUnchanged}{14}% systems whose connected RWBC top-ten list the bound leaves unchanged
+\newcommand{\necDrWeightedSpearmanConnMedian}{0.976}% median over the systems of the Spearman correlation of the connected DomiRank ranking under Rev1's weighted adjacency with the binary one (D22)
+\newcommand{\necDrWeightedSpearmanConnMin}{0.860}% min over the systems of the Spearman correlation of the connected DomiRank ranking under Rev1's weighted adjacency with the binary one (D22)
+\newcommand{\necDrWeightedSpearmanIsoMedian}{0.970}% median over the systems of the Spearman correlation of the isolated DomiRank ranking under Rev1's weighted adjacency with the binary one (D22)
+\newcommand{\necDrWeightedSpearmanIsoMin}{0.367}% min over the systems of the Spearman correlation of the isolated DomiRank ranking under Rev1's weighted adjacency with the binary one (D22)
+\newcommand{\necDrWeightedIsoBelow}{4}% systems whose isolated DomiRank ranking under weighted adjacency has a Spearman correlation below 0.9 with the binary one
+\newcommand{\necDrBinaryEffRecGain}{0.056}% DomiRank's mean corridor recovery gain dG over the systems, binary adjacency (efficiency)
+\newcommand{\necDrWeightedEffRecGain}{0.054}% DomiRank's mean corridor recovery gain dG over the systems, weighted adjacency (efficiency)
+\newcommand{\necDrWeightedCorrSignChanges}{2}% systems whose DomiRank dG in recovery changes sign under weighted adjacency (efficiency)
+\newcommand{\necDrWeightedSysSignChanges}{4}% systems whose DomiRank dS in recovery changes sign under weighted adjacency (efficiency)
+\newcommand{\necDrWeightedCorrScoreMaxChange}{0.0017}% largest change of a 15-system mean corridor score of DomiRank (either order, phase and measure) under weighted adjacency
+\newcommand{\necAttrRwbcOverlapJun}{46.7}% isolated-connected RWBC top-ten overlap, Rev2 settings, graph version graph21Jun (%)
+\newcommand{\necAttrRwbcKappaJun}{0.276}% kappa of the RWBC top-ten lists, Rev2 settings, graph version graph21Jun
+\newcommand{\necAttrCrossShareJun}{30.4}% cross-system share of the modeled trips (shared-system rule, D21), graph version graph21Jun (%)
+\newcommand{\necAttrEffRecGainJun}{0.118}% mean corridor gain dG over the 90 cases (recovery, efficiency), Rev2 settings, graph version graph21Jun
+\newcommand{\necAttrEffFailGainJun}{0.063}% mean corridor gain dG over the 90 cases (failure, efficiency), Rev2 settings, graph version graph21Jun
+\newcommand{\necAttrRwbcOverlapOctCorr}{51.3}% isolated-connected RWBC top-ten overlap, Rev2 settings, graph version graph24Oct (%)
+\newcommand{\necAttrRwbcKappaOctCorr}{0.327}% kappa of the RWBC top-ten lists, Rev2 settings, graph version graph24Oct
+\newcommand{\necAttrCrossShareOctCorr}{30.1}% cross-system share of the modeled trips (shared-system rule, D21), graph version graph24Oct (%)
+\newcommand{\necAttrEffRecGainOctCorr}{0.126}% mean corridor gain dG over the 90 cases (recovery, efficiency), Rev2 settings, graph version graph24Oct
+\newcommand{\necAttrEffFailGainOctCorr}{0.069}% mean corridor gain dG over the 90 cases (failure, efficiency), Rev2 settings, graph version graph24Oct
+\newcommand{\necAttrRwbcOverlapOctRider}{52.7}% isolated-connected RWBC top-ten overlap, Rev2 settings, graph version graph27Oct (%)
+\newcommand{\necAttrRwbcKappaOctRider}{0.341}% kappa of the RWBC top-ten lists, Rev2 settings, graph version graph27Oct
+\newcommand{\necAttrCrossShareOctRider}{27.3}% cross-system share of the modeled trips (shared-system rule, D21), graph version graph27Oct (%)
+\newcommand{\necAttrEffRecGainOctRider}{0.126}% mean corridor gain dG over the 90 cases (recovery, efficiency), Rev2 settings, graph version graph27Oct
+\newcommand{\necAttrEffFailGainOctRider}{0.069}% mean corridor gain dG over the 90 cases (failure, efficiency), Rev2 settings, graph version graph27Oct
+\newcommand{\necAttrRwbcOverlapNov}{53.3}% isolated-connected RWBC top-ten overlap, Rev2 settings, graph version baseline (%)
+\newcommand{\necAttrRwbcKappaNov}{0.353}% kappa of the RWBC top-ten lists, Rev2 settings, graph version baseline
+\newcommand{\necAttrCrossShareNov}{27.4}% cross-system share of the modeled trips (shared-system rule, D21), graph version baseline (%)
+\newcommand{\necAttrEffRecGainNov}{0.126}% mean corridor gain dG over the 90 cases (recovery, efficiency), Rev2 settings, graph version baseline
+\newcommand{\necAttrEffFailGainNov}{0.069}% mean corridor gain dG over the 90 cases (failure, efficiency), Rev2 settings, graph version baseline
+\newcommand{\necAttrClosenessOverlapJun}{42.7}% isolated-connected closeness top-ten overlap, graph version graph21Jun (%)
+\newcommand{\necAttrClosenessOverlapOctCorr}{36.0}% isolated-connected closeness top-ten overlap, graph version graph24Oct (%)
+\newcommand{\necAttrStationsJun}{1,659}% stations of the Rev1 graph
+\newcommand{\necAttrAccessIntactChange}{\ensuremath{-}6.5}% change of the intact corridor accessibility A_G(0) with the harmonized ridership of 27 Oct (%)
+\newcommand{\necAttrSpearmanCorrectionsMin}{0.90}% min over the lenses and metrics of the Spearman correlation of the 21 Jun and 24 Oct rankings on matched stations
+\newcommand{\necAttrSpearmanCorrectionsMax}{0.98}% max over the lenses and metrics of the Spearman correlation of the 21 Jun and 24 Oct rankings on matched stations
+\newcommand{\necAttrRwbcSpearmanRider}{0.981}% Spearman correlation of the connected RWBC rankings before and after the ridership harmonization of 27 Oct
+\newcommand{\necAttrRwbcSpearmanNov}{0.997}% Spearman correlation of the connected RWBC rankings before and after the ridership changes of 4 Nov
+\newcommand{\necRevOneStations}{1,659}% stations of the Rev1 graph
+\newcommand{\necRevOneSegments}{1,822}% segments of the Rev1 graph
+\newcommand{\necRevOneInterchanges}{88}% interchanges of the Rev1 graph (Rev1 printed 91)
+\newcommand{\necRevOneTripsCrossShare}{52.4}% Rev1's cross-system share under its labelling rule (%)
+\newcommand{\necRevOneRwbcSpearmanIsoConn}{0.505}% Rev1: isolated-connected RWBC Spearman correlation, mean over the systems
+\newcommand{\necRevOneRwbcOverlapIsoConn}{46.7}% Rev1: isolated-connected RWBC top-ten overlap (%)
+\newcommand{\necRevOneRwbcKappaIsoConn}{0.276}% Rev1: kappa of the RWBC top-ten lists, mean over the systems
+\newcommand{\necRevOneRwbcKappaMedian}{0.34}% Rev1: median kappa of the RWBC top-ten lists
+\newcommand{\necRevOneRwbcKappaNode}{0.37}% Rev1: station-weighted kappa of the RWBC top-ten lists
+\newcommand{\necRevOneRwbcOverlapNode}{43.1}% Rev1: station-weighted RWBC top-ten overlap (%)
+\newcommand{\necRevOneRwbcCorrRecIso}{0.772}% Rev1: corridor recovery score rho_r, isolated RWBC order, mean over the systems
+\newcommand{\necRevOneRwbcCorrRecConn}{0.920}% Rev1: corridor recovery score rho_r, connected RWBC order, mean over the systems
+\newcommand{\necRevOneRwbcCorrRecGain}{19.2}% Rev1: relative gain of the corridor recovery score rho_r, RWBC (%; ratio of the means, unrounded)
+\newcommand{\necRevOneRwbcCorrFailIso}{0.224}% Rev1: corridor criticality-screening score D_f, isolated RWBC order, mean over the systems
+\newcommand{\necRevOneRwbcCorrFailConn}{0.302}% Rev1: corridor criticality-screening score D_f, connected RWBC order, mean over the systems
+\newcommand{\necRevOneRwbcCorrFailGain}{35.1}% Rev1: relative gain of the corridor criticality-screening score D_f, RWBC (%; ratio of the means, unrounded)
+\newcommand{\necRevOneRwbcSysRecIso}{0.392}% Rev1: local recovery score rho_r, isolated RWBC order, mean over the systems
+\newcommand{\necRevOneRwbcSysRecConn}{0.328}% Rev1: local recovery score rho_r, connected RWBC order, mean over the systems
+\newcommand{\necRevOneRwbcSysRecLoss}{16.4}% Rev1: relative loss of the local recovery score rho_r, RWBC (%; ratio of the means, unrounded)
+\newcommand{\necRevOneRwbcSysFailIso}{0.792}% Rev1: local criticality-screening score D_f, isolated RWBC order, mean over the systems
+\newcommand{\necRevOneRwbcSysFailConn}{0.791}% Rev1: local criticality-screening score D_f, connected RWBC order, mean over the systems
+\newcommand{\necRevOneRwbcSysFailChange}{\ensuremath{-}0.05}% Rev1: relative change of the local criticality-screening score D_f, RWBC (%; ratio of the means, unrounded)
+\newcommand{\necRevOneRwbcCorrRecIsoNode}{0.702}% Rev1: station-weighted corridor recovery score, isolated RWBC order
+\newcommand{\necRevOneRwbcCorrRecConnNode}{0.880}% Rev1: station-weighted corridor recovery score, connected RWBC order
+\newcommand{\necRevOneRwbcSysRecIsoNode}{0.398}% Rev1: station-weighted local recovery score, isolated RWBC order
+\newcommand{\necRevOneRwbcSysRecConnNode}{0.340}% Rev1: station-weighted local recovery score, connected RWBC order
+\newcommand{\necRevOneAllCorrFailIsoUrban}{0.204}% Rev1: corridor D_f, six metrics pooled over the urban systems: I (efficiency; D27)
+\newcommand{\necRevOneAllCorrFailConnUrban}{0.292}% Rev1: corridor D_f, six metrics pooled over the urban systems: C (efficiency; D27)
+\newcommand{\necRevOneAllCorrFailDiffUrban}{0.088}% Rev1: corridor D_f, six metrics pooled over the urban systems: diff (efficiency; D27)
+\newcommand{\necRevOneAllCorrFailRelUrban}{42.9}% Rev1: corridor D_f, six metrics pooled over the urban systems: ratioOfMeans (efficiency; D27)
+\newcommand{\necRevOneAllCorrFailMedianUrban}{24.3}% Rev1: corridor D_f, six metrics pooled over the urban systems: median (efficiency; D27)
+\newcommand{\necRevOneAllCorrFailGainUrban}{159.6}% Rev1: corridor D_f, six metrics pooled over the urban systems: meanOfRatios (efficiency; D27)
+\newcommand{\necRevOneGccAllCorrFailIsoUrban}{0.155}% Rev1: corridor D_f, six metrics pooled over the urban systems: I (gcc; D27)
+\newcommand{\necRevOneGccAllCorrFailConnUrban}{0.244}% Rev1: corridor D_f, six metrics pooled over the urban systems: C (gcc; D27)
+\newcommand{\necRevOneGccAllCorrFailDiffUrban}{0.089}% Rev1: corridor D_f, six metrics pooled over the urban systems: diff (gcc; D27)
+\newcommand{\necRevOneGccAllCorrFailRelUrban}{57.7}% Rev1: corridor D_f, six metrics pooled over the urban systems: ratioOfMeans (gcc; D27)
+\newcommand{\necRevOneGccAllCorrFailMedianUrban}{26.5}% Rev1: corridor D_f, six metrics pooled over the urban systems: median (gcc; D27)
+\newcommand{\necRevOneGccAllCorrFailGainUrban}{324.3}% Rev1: corridor D_f, six metrics pooled over the urban systems: meanOfRatios (gcc; D27)
+\newcommand{\necRevOneQuadEffRecBoth}{18}% Rev1: cases in which both scopes improve, exact signs (efficiency, recovery)
+\newcommand{\necRevOneQuadEffRecTrade}{71}% Rev1: cases in which the corridor gains at a local loss, exact signs (efficiency, recovery)
+\newcommand{\necRevOneQuadEffRecReverse}{1}% Rev1: cases in which the local scope gains at a corridor loss, exact signs (efficiency, recovery)
+\newcommand{\necRevOneQuadEffRecDecline}{0}% Rev1: cases in which both scopes decline, exact signs (efficiency, recovery)
+\newcommand{\necRevOneQuadEffFailBoth}{30}% Rev1: cases in which both scopes improve, exact signs (efficiency, failure)
+\newcommand{\necRevOneQuadEffFailTrade}{60}% Rev1: cases in which the corridor gains at a local loss, exact signs (efficiency, failure)
+\newcommand{\necRevOneQuadEffFailReverse}{0}% Rev1: cases in which the local scope gains at a corridor loss, exact signs (efficiency, failure)
+\newcommand{\necRevOneQuadEffFailDecline}{0}% Rev1: cases in which both scopes decline, exact signs (efficiency, failure)
+\newcommand{\necRevOneQuadGccRecBoth}{20}% Rev1: cases in which both scopes improve, exact signs (gcc, recovery)
+\newcommand{\necRevOneQuadGccRecTrade}{68}% Rev1: cases in which the corridor gains at a local loss, exact signs (gcc, recovery)
+\newcommand{\necRevOneQuadGccFailBoth}{16}% Rev1: cases in which both scopes improve, exact signs (gcc, failure)
+\newcommand{\necRevOneQuadGccFailTrade}{66}% Rev1: cases in which the corridor gains at a local loss, exact signs (gcc, failure)
+\newcommand{\necRevOneQuadEffRecBothRwbc}{3}% Rev1: RWBC systems in which both scopes improve (efficiency, recovery)
+\newcommand{\necRevOneQuadEffRecTradeRwbc}{12}% Rev1: RWBC systems in which the corridor gains at a local loss (efficiency, recovery)
+\newcommand{\necRevOneQuadEffFailBothRwbc}{10}% Rev1: RWBC systems in which both scopes improve (efficiency, failure)
+\newcommand{\necRevOneQuadEffFailTradeRwbc}{5}% Rev1: RWBC systems in which the corridor gains at a local loss (efficiency, failure)
+\newcommand{\necCorridorRidesM}{2,669}% annual boardings of the corridor's stations (millions), as the text quotes them beside the complete-overlap bound
+\newcommand{\necOverlapAboveChanceShare}{84}% share of the lists (systems, metrics and the six list sizes with K < N) whose tie-aware overlap is above chance (%)
+\newcommand{\necPathCorrFailIso}{0.055}% PATH's corridor criticality-screening score D_f, isolated RWBC order (network efficiency)
+\newcommand{\necPathCorrFailConn}{0.314}% PATH's corridor criticality-screening score D_f, connected RWBC order (network efficiency)
+\newcommand{\necPathCorrFailGain}{466}% relative change of PATH's corridor D_f from the isolated to the connected RWBC order (%; network efficiency)
+\newcommand{\necCtrailCorrFailIso}{0.043}% CT Rail's corridor criticality-screening score D_f, isolated RWBC order (network efficiency)
+\newcommand{\necCtrailCorrFailConn}{0.176}% CT Rail's corridor criticality-screening score D_f, connected RWBC order (network efficiency)
+\newcommand{\necBaltCorrFailIso}{0.043}% Baltimore SL/LRL's corridor criticality-screening score D_f, isolated RWBC order (network efficiency)
+\newcommand{\necBaltCorrFailConn}{0.149}% Baltimore SL/LRL's corridor criticality-screening score D_f, connected RWBC order (network efficiency)
+\newcommand{\necAmtrakCorrRecDiff}{0.085}% Amtrak's corridor recovery score rho_r, connected minus isolated RWBC order (network efficiency)
+\newcommand{\necAmtrakSysRecDiff}{0.017}% Amtrak's local recovery score rho_r, connected minus isolated RWBC order (network efficiency)
+\newcommand{\necRecBothSystemsWord}{two}% RWBC systems in which both scopes improve in recovery, signs robust to the gravity model, in words (network efficiency; D28 as amended)
+\newcommand{\necFailBothSystemsWord}{seven}% RWBC systems in which both scopes improve in the failure phase, signs robust to the gravity model, in words (network efficiency; D28 as amended)
+\newcommand{\necDecompOwnLossSystemsWord}{four}% systems whose own trips lose corridor accessibility in recovery (RWBC), in words
+\newcommand{\necQuadEffRecReverse}{1}% cases in which the local scope gains at a corridor loss, exact signs (network efficiency, recovery)
+\newcommand{\necQuadEffRecDecline}{2}% cases in which both scopes decline, exact signs (network efficiency, recovery)
+\newcommand{\necQuadEffFailReverse}{0}% cases in which the local scope gains at a corridor loss, exact signs (network efficiency, failure)
+\newcommand{\necQuadEffFailDecline}{1}% cases in which both scopes decline, exact signs (network efficiency, failure)
+\newcommand{\necQuadGccRecReverse}{1}% cases in which the local scope gains at a corridor loss, exact signs (gcc, recovery)
+\newcommand{\necQuadGccRecDecline}{1}% cases in which both scopes decline, exact signs (gcc, recovery)
+\newcommand{\necQuadGccFailReverse}{0}% cases in which the local scope gains at a corridor loss, exact signs (gcc, failure)
+\newcommand{\necQuadGccFailDecline}{6}% cases in which both scopes decline, exact signs (gcc, failure)
+\newcommand{\necQuadAccRecReverse}{0}% cases in which the local scope gains at a corridor loss, exact signs (accessibility, recovery)
+\newcommand{\necQuadAccRecDecline}{13}% cases in which both scopes decline, exact signs (accessibility, recovery)
+\newcommand{\necQuadAccFailReverse}{5}% cases in which the local scope gains at a corridor loss, exact signs (accessibility, failure)
+\newcommand{\necQuadAccFailDecline}{6}% cases in which both scopes decline, exact signs (accessibility, failure)
+\newcommand{\necBoundMaxScoreChange}{0.0000}% largest change, against the baseline, of the mean corridor gain dG over the 90 cases under the complete-overlap bound (network efficiency, both phases)
+\newcommand{\necDomirankBestCorrFailIso}{5}% systems whose highest corridor D_f under the isolated lens comes from DomiRank (network efficiency)
+\newcommand{\necRshpMax}{85,921,955}% largest station ridership of the corridor graph, annual boardings
+\newcommand{\necRshpMean}{1,626,617}% mean station ridership of the corridor graph, annual boardings
+\newcommand{\necRshpSD}{4,678,993}% standard deviation of the station ridership of the corridor graph (sample), annual boardings
+\newcommand{\necRshpMedian}{353,350}% median station ridership of the corridor graph, annual boardings
+\newcommand{\necGravBaseCostPTen}{1.01}% 10th percentile of the network cost of the modeled trips (baseline gravity model)
+\newcommand{\necGravCorrRecGapMin}{0.1494}% min over the 22 gravity models of the 15-system mean corridor recovery score rho_r, connected minus isolated RWBC order (network efficiency)
+\newcommand{\necGravCorrRecGapMax}{0.1513}% max over the 22 gravity models of the 15-system mean corridor recovery score rho_r, connected minus isolated RWBC order (network efficiency)
+\newcommand{\necGravCorrFailGapMin}{0.0743}% min over the 22 gravity models of the 15-system mean corridor criticality-screening score D_f, connected minus isolated RWBC order (network efficiency)
+\newcommand{\necGravCorrFailGapMax}{0.0785}% max over the 22 gravity models of the 15-system mean corridor criticality-screening score D_f, connected minus isolated RWBC order (network efficiency)
+\newcommand{\necRwbcSpearmanMin}{\ensuremath{-}0.273}% min over the systems of the isolated-connected Spearman correlation, RWBC
+\newcommand{\necRwbcSpearmanMax}{0.867}% max over the systems of the isolated-connected Spearman correlation, RWBC
+\newcommand{\necBoundPennRemovedM}{58.6}% annual boardings the complete-overlap bound removes at Penn Station New York (millions)
+\newcommand{\necBoundGctRemovedM}{36.0}% annual boardings the complete-overlap bound removes at Grand Central (millions)
+\newcommand{\necNycStationShare}{24}% NYC Subway's share of the station memberships of the 15 layers (%)
+\newcommand{\necNycRshpShare}{64}% NYC Subway's share of the corridor's annual boardings (%)
+\newcommand{\necRwbcSysFailDiffNodeW}{+0.006}% station-weighted (N_k) difference of the local criticality-screening score D_f, connected minus isolated RWBC order (network efficiency)
+\newcommand{\necRwbcSysFailDiffRshpW}{+0.008}% ridership-weighted (R_k) difference of the local criticality-screening score D_f, connected minus isolated RWBC order (network efficiency)
+\newcommand{\necListsAtChance}{85}% lists (systems, metrics and the six list sizes with K < N) whose tie-aware overlap is at or below chance
+\newcommand{\necListsAtChanceSmall}{69}% lists at or below chance from the four smallest systems (PATH, VRE, CT Rail and MARC; fewer than 45 stations)
+\newcommand{\necEffFailSysSmallCases}{67}% cases (of 90) whose local criticality-screening score D_f falls by less than 5% or rises under the connected order (network efficiency)
+\newcommand{\necAccRecBothRegional}{30}% regional cases in which both scopes improve, exact signs (accessibility, recovery)
+\newcommand{\necAccFailBothRegional}{34}% regional cases in which both scopes improve, exact signs (accessibility, failure)
+\newcommand{\necAccRecBothUrban}{12}% urban cases in which both scopes improve, exact signs (accessibility, recovery)
+\newcommand{\necAccFailBothUrban}{17}% urban cases in which both scopes improve, exact signs (accessibility, failure)
+\newcommand{\necRegionalCases}{48}% system-metric cases of the regional systems (eight systems, six metrics)
+\newcommand{\necUrbanCases}{36}% system-metric cases of the urban systems (six systems, six metrics)
+\newcommand{\necAccRecBothDegree}{13}% systems in which both scopes improve under degree, exact signs (accessibility, recovery)
+\newcommand{\necAccRecBothRwbc}{9}% systems in which both scopes improve under RWBC, exact signs (accessibility, recovery)
+\newcommand{\necQuadGccRecTies}{3}% cases with an unchanged local score, exact signs (gcc, recovery)
+\newcommand{\necRobustGccRecNoSign}{5}% cases without a sign that holds under every gravity model: an unchanged local score or a sign that a gravity model reverses (gcc, recovery; D28 as amended)
+\newcommand{\necRegionCentralRecDiff}{0.192}% mean corridor recovery gain dG over the cases of the central systems: NYC Subway, PATH, NJ Transit, LIRR, Metro-North, SEPTA Metro and SEPTA Regional Rail (network efficiency)
+\newcommand{\necRegionNorthRecDiff}{0.074}% mean corridor recovery gain dG over the cases of the northern systems: MBTA Subway, MBTA Commuter Rail and CT Rail (network efficiency)
+\newcommand{\necRegionSouthRecDiff}{0.066}% mean corridor recovery gain dG over the cases of the southern systems: MARC, VRE, Washington Metro and Baltimore SL/LRL (network efficiency)
+\newcommand{\necGravKappaIsoConnMin}{0.323}% min over the 21 other gravity models of the mean over the systems of the isolated-connected kappa of the RWBC top-ten lists
+\newcommand{\necGravKappaIsoConnMax}{0.359}% max over the 21 other gravity models of the mean over the systems of the isolated-connected kappa of the RWBC top-ten lists
+\newcommand{\necGravLowestIsoRetention}{40}% lowest isolated top-ten retention of one system under one gravity model (%; RWBC overlapI0)
+\newcommand{\necRwbcDeclineIsoMin}{10.9}% smallest mean decline of the isolated RWBC lists under the connected lens over the six list sizes (% of N)
+\newcommand{\necRwbcDeclineIsoMax}{18.5}% largest mean decline of the isolated RWBC lists under the connected lens over the six list sizes (% of N)
+\newcommand{\necRwbcDeclineConnMin}{13.2}% smallest mean decline of the connected RWBC lists under the isolated lens over the six list sizes (% of N)
+\newcommand{\necRwbcDeclineConnMax}{35.3}% largest mean decline of the connected RWBC lists under the isolated lens over the six list sizes (% of N)
+\newcommand{\necRobustAccRecCorridorGain}{68}% cases whose corridor score rises under the connected order, counting only signs that hold under all 22 gravity models (D28 as amended; demand-weighted accessibility, recovery)
+\newcommand{\necRobustAccFailCorridorGain}{71}% cases whose corridor score rises under the connected order, counting only signs that hold under all 22 gravity models (D28 as amended; demand-weighted accessibility, failure)
+\newcommand{\necRobustAccRecBothRegional}{26}% regional cases in which both scopes improve, counting only signs that hold under all 22 gravity models (D28 as amended; demand-weighted accessibility, recovery)
+\newcommand{\necRobustAccRecBothUrban}{7}% urban cases in which both scopes improve, counting only signs that hold under all 22 gravity models (D28 as amended; demand-weighted accessibility, recovery)
+\newcommand{\necRobustAccFailBothRegional}{22}% regional cases in which both scopes improve, counting only signs that hold under all 22 gravity models (D28 as amended; demand-weighted accessibility, failure)
+\newcommand{\necRobustAccFailBothUrban}{3}% urban cases in which both scopes improve, counting only signs that hold under all 22 gravity models (D28 as amended; demand-weighted accessibility, failure)
+\newcommand{\necRobustAccRecBothDegree}{9}% systems in which both scopes improve under Degree, counting only signs that hold under all 22 gravity models (D28 as amended; demand-weighted accessibility, recovery)
+\newcommand{\necRobustAccRecBothRwbc}{7}% systems in which both scopes improve under RWBC, counting only signs that hold under all 22 gravity models (D28 as amended; demand-weighted accessibility, recovery)
+\newcommand{\necRobustAccRecHeld}{61}% cases of the six metrics whose corridor and local signs hold under all 22 gravity models (demand-weighted accessibility, recovery)
+\newcommand{\necRobustAccFailHeld}{46}% cases of the six metrics whose corridor and local signs hold under all 22 gravity models (demand-weighted accessibility, failure)
+\newcommand{\necQuadAccRecSysGain}{46}% cases whose local score rises under the connected order (demand-weighted accessibility, recovery, exact signs)
+\newcommand{\necQuadAccFailSysGain}{60}% cases whose local score rises under the connected order (demand-weighted accessibility, failure, exact signs)
+\newcommand{\necAccAllSysRecDiffMedian}{0.002}% median over the 90 cases of the absolute difference of the local recovery score rho_r, connected minus isolated order (demand-weighted accessibility; baseline run)
+\newcommand{\necAccAllSysFailDiffMedian}{0.010}% median over the 90 cases of the absolute difference of the local criticality-screening score D_f, connected minus isolated order (demand-weighted accessibility; baseline run)
+\newcommand{\necRwbcJaccardMean}{0.383}% Jaccard index of the isolated and connected lists of K = 10 stations, RWBC, unweighted mean over the systems
+\newcommand{\necRwbcJaccardNode}{0.335}% Jaccard index of the isolated and connected lists of K = 10 stations, RWBC, mean over the systems weighted by stations (N_k)
+\newcommand{\necRwbcJaccardRider}{0.270}% Jaccard index of the isolated and connected lists of K = 10 stations, RWBC, mean over the systems weighted by ridership (R_k)
+\newcommand{\necRwbcJaccardMedian}{0.333}% Jaccard index of the isolated and connected lists of K = 10 stations, RWBC, median over the systems
+\newcommand{\necRwbcJaccardMin}{0.176}% Jaccard index of the isolated and connected lists of K = 10 stations, RWBC, smallest value among the systems
+\newcommand{\necRwbcJaccardMax}{0.667}% Jaccard index of the isolated and connected lists of K = 10 stations, RWBC, largest value among the systems
+\newcommand{\necRwbcRboChanceDeepNode}{0.482}% chance-corrected rank-biased overlap at persistence 0.98, RWBC, mean over the systems weighted by stations (N_k)
+\newcommand{\necRwbcRboChanceDeepRider}{0.438}% chance-corrected rank-biased overlap at persistence 0.98, RWBC, mean over the systems weighted by ridership (R_k)
+\newcommand{\necRwbcRboChanceDeepMedian}{0.464}% chance-corrected rank-biased overlap at persistence 0.98, RWBC, median over the systems
+\newcommand{\necRwbcRboChanceDeepMin}{\ensuremath{-}0.246}% chance-corrected rank-biased overlap at persistence 0.98, RWBC, smallest value among the systems
+\newcommand{\necRwbcRboChanceDeepMax}{0.693}% chance-corrected rank-biased overlap at persistence 0.98, RWBC, largest value among the systems
+\newcommand{\necListsRepeated}{84}% combinations of system, metric and list whose K equals that of another list size of the same system and metric
+\newcommand{\necListsDistinct}{444}% distinct lists: combinations of system, metric and K
+\newcommand{\necListsDistinctAboveChance}{383}% distinct lists whose tie-aware overlap exceeds chance (K/N)
+\newcommand{\necListsDistinctAtChance}{61}% distinct lists at or below chance
+\newcommand{\necListsDistinctAtChanceSmall}{47}% distinct lists at or below chance from the four smallest systems (PATH, VRE, CT Rail and MARC)

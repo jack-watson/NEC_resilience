@@ -1,0 +1,62 @@
+set,id,family,rows,preset,overrides,metrics,reuse,notes
+rev2,baseline,baseline,44,rev2,,all,,Rev2 baseline: 4 Nov graph on the PEG at tau 0 with summed ridership and whole-station removal
+rev2,graph21Jun,graphs,44,rev2,graphFile=data/BosWash_graph_21Jun2026.mat,all,,attribution of changes: the Rev1 graph with Rev2 settings
+rev2,graph24Oct,graphs,44,rev2,graphFile=data/BosWash_graph_24Oct2026.mat,all,,attribution of changes: the corrected graph of 24 Oct
+rev2,graph27Oct,graphs,44,rev2,graphFile=data/BosWash_graph_27Oct2026.mat,all,,attribution of changes: the harmonized ridership of 27 Oct
+rev2,tau1,tau,47,rev2,tau=1,all,,transfer penalty tau in cost units (D4)
+rev2,tau2,tau,47,rev2,tau=2,all,,transfer penalty tau in cost units (D4)
+rev2,tau4,tau,47,rev2,tau=4,all,,transfer penalty tau in cost units (D4)
+rev2,tau8,tau,47,rev2,tau=8,all,,transfer penalty tau in cost units (D4)
+rev2,largest_tau0,ridership,48,rev2,ridership.connected=largest,all,,complete-overlap bound of duplicate ridership (D17)
+rev2,joint_tau8_largest,ridership,48,rev2,tau=8; ridership.connected=largest,all,,optional joint case of row 48
+rev2,layer_tau0,removal,49,rev2,removal=layer,all,,layer-only removal (comment 4)
+rev2,layer_tau2,removal,49,rev2,removal=layer; tau=2,all,,layer-only removal at tau 2
+rev2,domirank_weighted,domirank,50,rev2,domirank.adjacency=weighted,all,baseline,weighted DomiRank (D22); the other five metrics' tasks are the baseline's
+rev2,grav_power_0.50,gravity,45,rev2,gravity.form=power; gravity.alpha=0.5,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_power_0.75,gravity,45,rev2,gravity.form=power; gravity.alpha=0.75,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_power_1.00,gravity,45,rev2,gravity.form=power; gravity.alpha=1,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_power_1.25,gravity,45,rev2,gravity.form=power; gravity.alpha=1.25,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_power_1.50,gravity,45,rev2,gravity.form=power; gravity.alpha=1.5,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_power_1.75,gravity,45,rev2,gravity.form=power; gravity.alpha=1.75,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_power_2.00,gravity,45,rev2,gravity.form=power; gravity.alpha=2,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_power_2.25,gravity,45,rev2,gravity.form=power; gravity.alpha=2.25,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_power_2.50,gravity,45,rev2,gravity.form=power; gravity.alpha=2.5,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_power_2.75,gravity,45,rev2,gravity.form=power; gravity.alpha=2.75,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_power_3.00,gravity,45,rev2,gravity.form=power; gravity.alpha=3,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_exponential_0.50,gravity,45,rev2,gravity.form=exponential; gravity.alpha=0.5,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_exponential_0.75,gravity,45,rev2,gravity.form=exponential; gravity.alpha=0.75,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_exponential_1.00,gravity,45,rev2,gravity.form=exponential; gravity.alpha=1,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_exponential_1.25,gravity,45,rev2,gravity.form=exponential; gravity.alpha=1.25,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_exponential_1.50,gravity,45,rev2,gravity.form=exponential; gravity.alpha=1.5,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_exponential_1.75,gravity,45,rev2,gravity.form=exponential; gravity.alpha=1.75,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_exponential_2.00,gravity,45,rev2,gravity.form=exponential; gravity.alpha=2,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_exponential_2.25,gravity,45,rev2,gravity.form=exponential; gravity.alpha=2.25,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_exponential_2.50,gravity,45,rev2,gravity.form=exponential; gravity.alpha=2.5,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_exponential_2.75,gravity,45,rev2,gravity.form=exponential; gravity.alpha=2.75,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev2,grav_exponential_3.00,gravity,45,rev2,gravity.form=exponential; gravity.alpha=3,all,baseline,gravity sweep with all six metrics (D78; D43 superseded)
+rev1gravity,rev1grav_power_0.50,gravity,35,rev1,gravity.form=power; gravity.alpha=0.5; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_power_0.75,gravity,35,rev1,gravity.form=power; gravity.alpha=0.75; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_power_1.00,gravity,35,rev1,gravity.form=power; gravity.alpha=1; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_power_1.25,gravity,35,rev1,gravity.form=power; gravity.alpha=1.25; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_power_1.50,gravity,35,rev1,gravity.form=power; gravity.alpha=1.5; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_power_1.75,gravity,35,rev1,gravity.form=power; gravity.alpha=1.75; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_power_2.00,gravity,35,rev1,gravity.form=power; gravity.alpha=2; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_power_2.25,gravity,35,rev1,gravity.form=power; gravity.alpha=2.25; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_power_2.50,gravity,35,rev1,gravity.form=power; gravity.alpha=2.5; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_power_2.75,gravity,35,rev1,gravity.form=power; gravity.alpha=2.75; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_power_3.00,gravity,35,rev1,gravity.form=power; gravity.alpha=3; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_exponential_0.50,gravity,35,rev1,gravity.form=exponential; gravity.alpha=0.5; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_exponential_0.75,gravity,35,rev1,gravity.form=exponential; gravity.alpha=0.75; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_exponential_1.00,gravity,35,rev1,gravity.form=exponential; gravity.alpha=1; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_exponential_1.25,gravity,35,rev1,gravity.form=exponential; gravity.alpha=1.25; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_exponential_1.50,gravity,35,rev1,gravity.form=exponential; gravity.alpha=1.5; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_exponential_1.75,gravity,35,rev1,gravity.form=exponential; gravity.alpha=1.75; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_exponential_2.00,gravity,35,rev1,gravity.form=exponential; gravity.alpha=2; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_exponential_2.25,gravity,35,rev1,gravity.form=exponential; gravity.alpha=2.25; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_exponential_2.50,gravity,35,rev1,gravity.form=exponential; gravity.alpha=2.5; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_exponential_2.75,gravity,35,rev1,gravity.form=exponential; gravity.alpha=2.75; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+rev1gravity,rev1grav_exponential_3.00,gravity,35,rev1,gravity.form=exponential; gravity.alpha=3; gravity.firstStage=haversine; ridership.layerMissingRule=nonpositive; parallel=true,rwbc,,run D as run: haversine first stage and segment-weight downstream; tier 2 (D44)
+check,smoke_baseline_p3,check,35,rev2,ranking.permutations=3,all,,end-to-end check of the runner with 3 permutations and one interruption
+check,smoke_domirank_weighted_p3,check,35,rev2,ranking.permutations=3; domirank.adjacency=weighted,all,smoke_baseline_p3,tasks taken from another configuration's store
+check,smoke_grav_exponential_1.50_p3,check,35,rev2,ranking.permutations=3; gravity.form=exponential; gravity.alpha=1.5,rwbc,,a metric subset with the exponential deterrence
+check,timing_baseline_p100,check,35,rev2,,all,,run time with 100 permutations (D35 and D42) with one interruption

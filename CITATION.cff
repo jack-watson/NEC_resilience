@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this code or its data, please cite the article in preferred-citation and this software."
+type: software
+title: "NEC_resilience: code and data for the analysis of rail resilience in the US Northeast Corridor megaregion"
+abstract: "MATLAB code and processed data of the article 'Megaregional rail transit planning reveals resilience tradeoffs between local and corridor-wide priorities' (second revision). Fifteen rail systems of the US Northeast Corridor are joined into one network of networks of 1,641 stations; each system's stations are ranked by six metrics through an isolated and a connected lens, and stress tests that remove and restore the stations in rank order score corridor and local performance. The release holds the analysis code, the station graphs and ridership tables, the frozen numbers that the article quotes and the code that draws its figures and tables."
+version: "2.0.0"
+license: GPL-3.0-only
+repository-code: "https://github.com/jack-watson/NEC_resilience"
+authors:
+  - family-names: Watson
+    given-names: Jack R.
+    affiliation: "Northeastern University; Pacific Northwest National Laboratory"
+keywords:
+  - rail networks
+  - resilience
+  - network of networks
+  - megaregion
+  - Northeast Corridor
+  - MATLAB
+preferred-citation:
+  type: article
+  status: submitted
+  journal: "Nature Communications"
+  # Title of the second revision; the article's DOI is added when it is
+  # published
+  title: "Megaregional rail transit planning reveals resilience tradeoffs between local and corridor-wide priorities"
+  authors:
+    - family-names: Watson
+      given-names: Jack R.
+      affiliation: "Northeastern University; Pacific Northwest National Laboratory"
+    - family-names: Mishra
+      given-names: Aayushi
+      affiliation: "Northeastern University"
+    - family-names: Chatterjee
+      given-names: Samrat
+      affiliation: "Pacific Northwest National Laboratory; Northeastern University"
+    - family-names: Ganguly
+      given-names: Auroop
+      affiliation: "Northeastern University; Pacific Northwest National Laboratory"

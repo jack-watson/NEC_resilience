@@ -1,0 +1,31 @@
+step,category,action,target,variable,oldValue,newValue,note
+RH2-MS3,ridership,harmonize: r = T b / sum b (repaired b),Union Square_ 250,rshp_T,NaN,231219.0714,"version 04Nov2026, D25 (Green Line Extension, Fall 2024 counts); T: T/sum b = 1.061412"
+RH2-total,ridership,recompute station total,Union Square_ 250,rshp,0,231219.0714,sum of rshp_<sys> after harmonization (version 04Nov2026)
+RH2-MS3,ridership,harmonize: r = T b / sum b (repaired b),East Somerville_ 251,rshp_T,NaN,114252.6813,"version 04Nov2026, D25 (Green Line Extension, Fall 2024 counts); T: T/sum b = 1.061412"
+RH2-total,ridership,recompute station total,East Somerville_ 251,rshp,0,114252.6813,sum of rshp_<sys> after harmonization (version 04Nov2026)
+RH2-MS3,ridership,harmonize: r = T b / sum b (repaired b),Gilman Square_ 252,rshp_T,NaN,424667.746,"version 04Nov2026, D25 (Green Line Extension, Fall 2024 counts); T: T/sum b = 1.061412"
+RH2-total,ridership,recompute station total,Gilman Square_ 252,rshp,0,424667.746,sum of rshp_<sys> after harmonization (version 04Nov2026)
+RH2-MS3,ridership,harmonize: r = T b / sum b (repaired b),Magoun Square_ 253,rshp_T,NaN,166643.8768,"version 04Nov2026, D25 (Green Line Extension, Fall 2024 counts); T: T/sum b = 1.061412"
+RH2-total,ridership,recompute station total,Magoun Square_ 253,rshp,0,166643.8768,sum of rshp_<sys> after harmonization (version 04Nov2026)
+RH2-MS3,ridership,harmonize: r = T b / sum b (repaired b),Ball Square_ 254,rshp_T,NaN,190873.4203,"version 04Nov2026, D25 (Green Line Extension, Fall 2024 counts); T: T/sum b = 1.061412"
+RH2-total,ridership,recompute station total,Ball Square_ 254,rshp,0,190873.4203,sum of rshp_<sys> after harmonization (version 04Nov2026)
+RH2-MS3,ridership,harmonize: r = T b / sum b (repaired b),Medford/Tufts_ 255,rshp_T,NaN,414588.2559,"version 04Nov2026, D25 (Green Line Extension, Fall 2024 counts); T: T/sum b = 1.061412"
+RH2-total,ridership,recompute station total,Medford/Tufts_ 255,rshp,0,414588.2559,sum of rshp_<sys> after harmonization (version 04Nov2026)
+RH2-CT1,ridership,harmonize: r = T b / sum b (repaired b),New Haven,rshp_CTRail,696778.8725,508008.062,"version 04Nov2026, D24 (Hartford Line survey shares); CTRail: T/sum b = 1.006382"
+RH2-total,ridership,recompute station total,New Haven,rshp,2522090.134,2333319.324,sum of rshp_<sys> after harmonization (version 04Nov2026)
+RH2-CT1,ridership,harmonize: r = T b / sum b (repaired b),New Haven-State St,rshp_CTRail,50148.01367,53768.58708,"version 04Nov2026, D24 (Hartford Line survey shares); CTRail: T/sum b = 1.006382"
+RH2-total,ridership,recompute station total,New Haven-State St,rshp,110328.9682,113949.5416,sum of rshp_<sys> after harmonization (version 04Nov2026)
+RH2-CT1,ridership,harmonize: r = T b / sum b (repaired b),Wallingford,rshp_CTRail,5862.339329,17431.51364,"version 04Nov2026, D24 (Hartford Line survey shares); CTRail: T/sum b = 1.006382"
+RH2-total,ridership,recompute station total,Wallingford,rshp,10514.83933,22084.01364,sum of rshp_<sys> after harmonization (version 04Nov2026)
+RH2-CT1,ridership,harmonize: r = T b / sum b (repaired b),Meriden,rshp_CTRail,11136.23965,33113.31919,"version 04Nov2026, D24 (Hartford Line survey shares); CTRail: T/sum b = 1.006382"
+RH2-total,ridership,recompute station total,Meriden,rshp,19974.23965,41951.31919,sum of rshp_<sys> after harmonization (version 04Nov2026)
+RH2-CT1,ridership,harmonize: r = T b / sum b (repaired b),Berlin,rshp_CTRail,12539.92499,37287.14104,"version 04Nov2026, D24 (Hartford Line survey shares); CTRail: T/sum b = 1.006382"
+RH2-total,ridership,recompute station total,Berlin,rshp,22491.92499,47239.14104,sum of rshp_<sys> after harmonization (version 04Nov2026)
+RH2-CT1,ridership,harmonize: r = T b / sum b (repaired b),Hartford,rshp_CTRail,108475.6433,187656.0241,"version 04Nov2026, D24 (Hartford Line survey shares); CTRail: T/sum b = 1.006382"
+RH2-total,ridership,recompute station total,Hartford,rshp,194564.6433,273745.0241,sum of rshp_<sys> after harmonization (version 04Nov2026)
+RH2-CT1,ridership,harmonize: r = T b / sum b (repaired b),Windsor,rshp_CTRail,10532.05014,31316.77737,"version 04Nov2026, D24 (Hartford Line survey shares); CTRail: T/sum b = 1.006382"
+RH2-total,ridership,recompute station total,Windsor,rshp,18890.55014,39675.27737,sum of rshp_<sys> after harmonization (version 04Nov2026)
+RH2-CT1,ridership,harmonize: r = T b / sum b (repaired b),Windsor Locks,rshp_CTRail,16007.55698,47598.05465,"version 04Nov2026, D24 (Hartford Line survey shares); CTRail: T/sum b = 1.006382"
+RH2-total,ridership,recompute station total,Windsor Locks,rshp,28711.55698,60302.05465,sum of rshp_<sys> after harmonization (version 04Nov2026)
+RH2-CT1,ridership,harmonize: r = T b / sum b (repaired b),Springfield,rshp_CTRail,79025.34219,74326.50365,"version 04Nov2026, D24 (Hartford Line survey shares); CTRail: T/sum b = 1.006382"
+RH2-total,ridership,recompute station total,Springfield,rshp,141741.8422,137043.0036,sum of rshp_<sys> after harmonization (version 04Nov2026)

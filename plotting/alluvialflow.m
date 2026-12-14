@@ -1,32 +1,64 @@
 function h = alluvialflow(data, left_labels, right_labels, left_ranks, right_ranks, opts)
+%ALLUVIALFLOW  Alluvial flow diagram between two ranked sets of categories.
+%
+%   h = ALLUVIALFLOW(data, left_labels, right_labels, left_ranks,
+%   right_ranks) clears the current figure and draws the flows data(r, c)
+%   from left category r to right category c. Each category is a black bar,
+%   on the left (x = 0) or on the right (x = 1), as tall as its total flow,
+%   in order from the top, with gaps that add up to 10% of the total flow
+%   on each side. Each flow is a band from its left to its right bar,
+%   coloured by its left category, at face opacity 0.4. Each bar is marked
+%   "#r" with its rank (left_ranks, right_ranks) and, with
+%   opts.textLabels, labelled at an angle of 30 degrees. All text uses the
+%   LaTeX interpreter; the axes are hidden, with y running down (axis ij),
+%   and hold is left on.
+%
+%   h = ALLUVIALFLOW(..., opts) sets, in the struct opts:
+%     textLabels    true to label the bars; required in opts (true when
+%                   opts is not given)
+%     rankFontSize  font size of the ranks (default 10)
+%     patchColors   m-by-3 RGB colours of the bands: left category r takes
+%                   row mod(r, m) + 1 (default: 12 colours)
+%     pltTitle      title (default: none)
+%
+%   alluvTopk.m draws with it the alluvial diagrams of the top-10 lists of
+%   Rev1 (bosWashMain.m Section 7; diagnosticFigures.m), with
+%   textLabels = false.
+%
+% INPUT
+%   data          L-by-R nonnegative flows, L = numel(left_labels) and
+%                 R = numel(right_labels), each at least 2 (the gaps are
+%                 shares of the total over L-1 and R-1)
+%   left_labels   L labels: cell array of character vectors or string array
+%   right_labels  R labels
+%   left_ranks    L numbers, shown as "#r" beside the left bars
+%   right_ranks   R numbers, shown beside the right bars
+%
+% OUTPUT
+%   h  the figure drawn into (gcf)
+%
+% See also ALLUVTOPK, DIAGNOSTICFIGURES.
+
 % Copyright 2018 The MathWorks, Inc. 
 % Published on FileExchange by Alexander Carmeli (MathWorks Staff)
 % 12 April 2018, Version 1.0.0.0
-
+%
 % FileExchange "Cite As" copypaste:
 % "Alexander Carmeli (2025). Alluvial flow diagram 
 % (https://www.mathworks.com/matlabcentral/fileexchange/66746-alluvial-flow-diagram), 
 % MATLAB Central File Exchange. Retrieved November 10, 2025."
-
+%
 % MODIFIED by Jack R. Watson
 % Changed how colors are specified to allow for fine-tuned behavior
-
-% Plot an alluvial flow diagram.
-% left_labels:  Names of categories to flow from.
-% right_labels: Names of categories to flow to.
-% data:         Matrix with size numel(left_labels) rows by
-%               numel(right_labels) columns.
 %
-% Ideas for future work:
-% 1. Get data from a MATLAB table, use table variable names and named rows
-%    as labels.
-% 2. Interface similar to the plot function, with name-value pairs, optional
-%    parameters etc.
+% Licence: the BSD-style licence of The MathWorks in alluvialflow_LICENSE.txt
+% (this folder).
+
+% Draw into the current figure, cleared
 h = gcf;
 clf
-% set(h, 'WindowStyle', 'Docked'); % DBG this helps reuse desktop space
 
-% Parse opts struct
+% Parse opts struct: textLabels true without opts, rankFontSize 10 unless set
 if nargin < 6 || ~isstruct(opts)
     opts = struct;
     opts.textLabels = true;
@@ -36,7 +68,8 @@ if ~isfield(opts, "rankFontSize")
     opts.rankFontSize = 10;
 end
 
-% Find axis dimensions and set them
+% Find axis dimensions and set them: the total flow plus gaps of 10% of it
+% on each side
 data_sum = sum(data(:));
 total_gap = 0.10 * data_sum;
 left_gap_size = total_gap / (size(data, 1)-1);
@@ -48,6 +81,7 @@ axis([x_left, x_right, 0, y_height]) % Set limits
 axis ij % origin is top left
 axis off
 
+% White background; hold stays on for everything that follows
 hold on; patch([0 0 1 1], [0 y_height y_height 0], 'w');
 
 left_category_sizes = sum(data, 2)'; % Plot left categories - one per row
@@ -70,7 +104,7 @@ right_category_points(end) = [];
 % plot right category bars
 plot(ones(2, numel(right_category_points)), [right_category_points; (right_category_points + right_category_sizes)], 'k', 'LineWidth',4);
 
-% Color selection
+% Color selection: opts.patchColors, else this palette of 12 colours
 if ~isfield(opts, "patchColors")
     patch_colors = [ .5 .5 .5;
         1  0  0;
@@ -92,6 +126,7 @@ num_colors = size(patch_colors, 1);
 right_columns_so_far = right_category_points(1:end); % Start at the beginning of each right category and stack as we go.
 patches_per_left_category = size(data, 2);
 for k_left = 1:size(data, 1) % for each row
+    % The bands of left category k_left take row mod(k_left, m) + 1
     color = patch_colors(mod(k_left,num_colors)+1, :);
 
     % Calculate the coordinates for all the patches split by the
@@ -133,7 +168,7 @@ for k_left = 1:size(data, 1) % for each row
 end % for each row
 
 
-if opts.textLabels % Place text labels if specified (defaults to true)
+if opts.textLabels % Place text labels if specified (true without opts)
     text(zeros(1, size(data, 1)) - 0.03, ... % Place left labels
         left_category_points + left_category_sizes./2, ...
         left_labels, 'FontSize', 10, 'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'Rotation', 30,...
@@ -155,6 +190,7 @@ text(ones(1, size(data, 2)) - 0.043, ...
     "$\#" + string(right_ranks) + "$", 'FontSize', opts.rankFontSize, 'HorizontalAlignment', 'center', 'VerticalAlignment', 'top', 'Rotation',0,...
     Interpreter="latex");
 
+% Title, if opts.pltTitle is set
 if nargin >= 6 && isstruct(opts) && isfield(opts, "pltTitle") && ~isempty(opts.pltTitle)
     title(opts.pltTitle);
 end
@@ -162,8 +198,10 @@ end
 end % alluvialflow
 
 function [x, y] = get_curves(x1, y1, x2, y2)
+    %GET_CURVES  Half-cosine curves from the points (x1, y1) to (x2, y2).
     % x1, x2: scalar x coordinates of line start, end
     % y1, y2: vectors of y coordinates of line start/ends
+    % x, y: 15-by-numel(y1) coordinates, one curve per column
     Npoints = 15;
     t = linspace(0, pi, Npoints);
     c = (1-cos(t))./2; % Normalized curve
@@ -173,4 +211,4 @@ function [x, y] = get_curves(x1, y1, x2, y2)
     %   y = y1 + (y2 - y1) .* c';
     y = repmat(y1, Npoints, 1) + repmat(y2 - y1, Npoints,1) .* repmat(c', 1, Ncurves);
     x = repmat(linspace(x1, x2, Npoints)', 1, Ncurves);
-end  % get_curve
+end  % get_curves

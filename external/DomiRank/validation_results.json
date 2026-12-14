@@ -1,0 +1,84 @@
+{
+  "path5_fixed_sigma": {
+    "0.1": {
+      "python_converged": true,
+      "scores": [
+        0.08247422680412371,
+        0.1752577319587629,
+        0.16494845360824742,
+        0.1752577319587629,
+        0.08247422680412371
+      ],
+      "max_abs_formula_difference": 0.0
+    },
+    "0.2": {
+      "python_converged": true,
+      "scores": [
+        0.13636363636363635,
+        0.3181818181818182,
+        0.2727272727272727,
+        0.31818181818181823,
+        0.13636363636363638
+      ],
+      "max_abs_formula_difference": 0.0
+    },
+    "0.4": {
+      "python_converged": true,
+      "scores": [
+        0.1538461538461538,
+        0.6153846153846155,
+        0.3076923076923076,
+        0.6153846153846154,
+        0.1538461538461538
+      ],
+      "max_abs_formula_difference": 0.0
+    }
+  },
+  "path7_iterative": {
+    "python_converged": true,
+    "max_abs_vs_analytical": 2.1508984038298706e-09
+  },
+  "K4_spectral": {
+    "eigenvalues": [
+      -1.0,
+      -0.9999999999999999,
+      -0.9999999999999996,
+      3.0
+    ],
+    "paper_lambda_min": -1.0,
+    "python_helper_result": -3.0
+  },
+  "path4_attack": {
+    "python_source_lcc": [
+      1.0,
+      0.5,
+      0.25,
+      0.0,
+      0.0
+    ],
+    "python_source_links": [
+      1.0,
+      0.3333333333333333,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "corrected_lcc": [
+      1.0,
+      0.5,
+      0.25,
+      0.25,
+      0.0
+    ]
+  },
+  "crime_network": {
+    "nodes": 754,
+    "edges": 2127,
+    "lambda_min": -5.4179227985546685,
+    "lambda_max": 18.065806941740014,
+    "python_legacy_negative_lambda_max": -18.065806941740014,
+    "legacy_to_corrected_abs_ratio": 3.3344526331308013,
+    "test_sigma": 0.09228629099945541,
+    "mean_L1_linear_residual": 7.419278866485421e-17
+  }
+}

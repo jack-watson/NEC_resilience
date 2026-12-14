@@ -1,0 +1,10 @@
+# Store and check out every file byte for byte (no line-ending conversion),
+# so a checkout of commit 1 matches the snapshot NEC_codebase_25Oct2025 exactly.
+* -text
+
+# Binary formats: no text diffs or merges
+*.mat binary
+*.xlsx binary
+*.fig binary
+*.mlx binary
+*.png binary

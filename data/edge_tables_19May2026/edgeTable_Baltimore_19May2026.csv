@@ -1,0 +1,46 @@
+EndNodes_1,EndNodes_2,Weight,hubEnds,lat_u,lat_v,lon_u,lon_v,system_u,system_v
+"Hunt Valley Light Rail Station_ 1487","Pepper Road Light Rail Station_ 1488",1.00624505019824,0,39.49626533,39.49208201,-76.65428838,-76.65626257,Baltimore,Baltimore
+"Pepper Road Light Rail Station_ 1488","McCormick Road Light Rail Station_ 1489",1.00460640182833,0,39.49208201,39.48952816,-76.65626257,-76.65893764,Baltimore,Baltimore
+"McCormick Road Light Rail Station_ 1489","Gilroy Road Light Rail Station_ 1490",1.01078813349456,0,39.48952816,39.48214353,-76.65893764,-76.66172156,Baltimore,Baltimore
+"Gilroy Road Light Rail Station_ 1490","Warren Road Light Rail Station_ 1491",1.01232265024416,0,39.48214353,39.47588496,-76.66172156,-76.65373477,Baltimore,Baltimore
+"Warren Road Light Rail Station_ 1491","Fairgrounds Light Rail Station_ 1492",1.04342332534808,0,39.47588496,39.44854087,-76.65373477,-76.63493774,Baltimore,Baltimore
+"Fairgrounds Light Rail Station_ 1492","Timonium Business Park Station_ 1493",1.02186427466494,0,39.44854087,39.43385299,-76.63493774,-76.62818187,Baltimore,Baltimore
+"Timonium Business Park Station_ 1493","Lutherville Light Rail Station_ 1494",1.00697148849325,0,39.43385299,39.42894904,-76.62818187,-76.62713658,Baltimore,Baltimore
+"Lutherville Light Rail Station_ 1494","Falls Road Light Rail Station_ 1495",1.0773809247239,0,39.42894904,39.37661822,-76.62713658,-76.64972467,Baltimore,Baltimore
+"Falls Road Light Rail Station_ 1495","Mount Washington Light Rail Station_ 1496",1.01176025168986,0,39.37661822,39.36845046,-76.64972467,-76.65217124,Baltimore,Baltimore
+"Mount Washington Light Rail Station_ 1496","Cold Spring Light Rail Station_ 1497",1.03448696878805,0,39.36845046,39.34408498,-76.65217124,-76.64792475,Baltimore,Baltimore
+"Cold Spring Light Rail Station_ 1497","Woodberry Light Rail Station_ 1498",1.01875769256872,0,39.34408498,39.33117924,-76.64792475,-76.64339733,Baltimore,Baltimore
+"Woodberry Light Rail Station_ 1498","North Avenue Light Rail Station_ 1499",1.03526025767668,0,39.33117924,39.31185375,-76.64339733,-76.62261838,Baltimore,Baltimore
+"North Avenue Light Rail Station_ 1499","Mt. Royal Light Rail Station_ 1501",1.00696288977086,0,39.31185375,39.30736546,-76.62261838,-76.61987826,Baltimore,Baltimore
+"Mt. Royal Light Rail Station_ 1501","Cultural Center Light Rail Station_ 1502",1.00521935308959,0,39.30736546,39.30367089,-76.61987826,-76.620449,Baltimore,Baltimore
+"Mt. Royal Light Rail Station_ 1501","Penn Station, Baltimore",1.00457106565687,0,39.30736546,39.307527488015,-76.61987826,-76.6156719351066,Baltimore,"Amtrak, Baltimore, MARC"
+"Cultural Center Light Rail Station_ 1502","Mt Vernon Light Rail Station_ 1503",1.00988468925718,0,39.30367089,39.29663453,-76.620449,-76.61995387,Baltimore,Baltimore
+"Mt Vernon Light Rail Station_ 1503","Lexington Market Light Rail Station_ 1517",1.00646840550566,0,39.29663453,39.29203033,-76.61995387,-76.6196229,Baltimore,Baltimore
+"Convention Center Light Rail Station_ 1504","Baltimore Arena Light Rail Station_ 1516",1.00396666083473,0,39.28593213,39.28875898,-76.61933669,-76.61943278,Baltimore,Baltimore
+"Convention Center Light Rail Station_ 1504","Camden Yards",1.0038327154016,0,39.28593213,39.2832014384463,-76.61933669,-76.6194592427798,Baltimore,"Baltimore, MARC"
+"Stadium Federal Hill Light Rail Station_ 1506","Westport Light Rail Station_ 1507",1.02578359279878,0,39.27782822,39.26181202,-76.62047583,-76.63212593,Baltimore,Baltimore
+"Stadium Federal Hill Light Rail Station_ 1506","Camden Yards",1.00761753483098,0,39.27782822,39.2832014384463,-76.62047583,-76.6194592427798,Baltimore,"Baltimore, MARC"
+"Westport Light Rail Station_ 1507","Cherry Hill Light Rail Station_ 1518",1.00870779770358,0,39.26181202,39.25599585,-76.63212593,-76.63492842,Baltimore,Baltimore
+"Patapsco Light Rail Station_ 1508","Baltimore Highlands Light Rail Station_ 1509",1.01015764849058,0,39.24198286,39.23510506,-76.62999201,-76.63291731,Baltimore,Baltimore
+"Patapsco Light Rail Station_ 1508","Cherry Hill Light Rail Station_ 1518",1.02037464823246,0,39.24198286,39.25599585,-76.62999201,-76.63492842,Baltimore,Baltimore
+"Baltimore Highlands Light Rail Station_ 1509","Nursery Road Light Rail Station_ 1510",1.02112876160819,0,39.23510506,39.2215484,-76.63291731,-76.64139248,Baltimore,Baltimore
+"Nursery Road Light Rail Station_ 1510","North Linthicum Light Rail Station_ 1511",1.0113316306378,0,39.2215484,39.21433103,-76.64139248,-76.64607641,Baltimore,Baltimore
+"North Linthicum Light Rail Station_ 1511","Linthicum Light Rail Station_ 1512",1.0196376885941,0,39.21433103,39.20231078,-76.64607641,-76.65533841,Baltimore,Baltimore
+"Linthicum Light Rail Station_ 1512","BWI Business District Light Rail Station_ 1513",1.02465535423396,0,39.20231078,39.19149191,-76.65533841,-76.67321325,Baltimore,Baltimore
+"Linthicum Light Rail Station_ 1512","Ferndale Light Rail Station_ 1515",1.03094379191269,0,39.20231078,39.18364805,-76.65533841,-76.64016248,Baltimore,Baltimore
+"BWI Business District Light Rail Station_ 1513","BWI Airport Light Rail Station_ 1514",1.01410151582665,0,39.19149191,39.18201518,-76.67321325,-76.66888521,Baltimore,Baltimore
+"Ferndale Light Rail Station_ 1515","Glen Burnie Light Rail Station_ 1519",1.01778776086196,0,39.18364805,39.17218517,-76.64016248,-76.63316699,Baltimore,Baltimore
+"Baltimore Arena Light Rail Station_ 1516","Lexington Market Light Rail Station_ 1517",1.0045934388396,0,39.28875898,39.29203033,-76.61943278,-76.6196229,Baltimore,Baltimore
+"Old Court Metro Station_ 1520","Owings Mills Metro Station_ 1521",1.06386746994021,0,39.37126071,39.40739161,-76.74408765,-76.77993698,Baltimore,Baltimore
+"Old Court Metro Station_ 1520","Milford Mill Metro Station_ 1522",1.03026580073813,0,39.37126071,39.35962102,-76.74408765,-76.72058849,Baltimore,Baltimore
+"Milford Mill Metro Station_ 1522","Reisterstown Plaza Metro Station_ 1523",1.0203500978523,0,39.35962102,39.35192448,-76.72058849,-76.70468407,Baltimore,Baltimore
+"Reisterstown Plaza Metro Station_ 1523","Rogers Avenue Metro Station_ 1524",1.01709549932404,0,39.35192448,39.34482898,-76.70468407,-76.69187041,Baltimore,Baltimore
+"Rogers Avenue Metro Station_ 1524","West Cold Spring Metro Station_ 1525",1.02426447586541,0,39.34482898,39.33628917,-76.69187041,-76.67241952,Baltimore,Baltimore
+"West Cold Spring Metro Station_ 1525","Mondawmin Metro Station_ 1531",1.03346306757814,0,39.33628917,39.31789892,-76.67241952,-76.65277569,Baltimore,Baltimore
+"Johns Hopkins Metro Station_ 1526","Shot Tower Metro Station_ 1533",1.01776814549603,0,39.2985995,39.28960245,-76.5946117,-76.60613308,Baltimore,Baltimore
+"Chalres Center Metro Station_ 1527","Lexington Market Metro Station_ 1528",1.00611463035722,0,39.28935916,39.29170075,-76.61606601,-76.62081673,Baltimore,Baltimore
+"Chalres Center Metro Station_ 1527","Shot Tower Metro Station_ 1533",1.01078905331961,0,39.28935916,39.28960245,-76.61606601,-76.60613308,Baltimore,Baltimore
+"Lexington Market Metro Station_ 1528","State Center Metro Station_ 1529",1.01433469153241,0,39.29170075,39.30179774,-76.62081673,-76.62285273,Baltimore,Baltimore
+"State Center Metro Station_ 1529","Upton Metro Station_ 1530",1.01434549535275,0,39.30179774,39.30399632,-76.62285273,-76.63576002,Baltimore,Baltimore
+"Upton Metro Station_ 1530","Penn-North Metro Station_ 1532",1.01131385292517,0,39.30399632,39.3102912,-76.63576002,-76.64227716,Baltimore,Baltimore
+"Mondawmin Metro Station_ 1531","Penn-North Metro Station_ 1532",1.01561081825409,0,39.31789892,39.3102912,-76.65277569,-76.64227716,Baltimore,Baltimore
