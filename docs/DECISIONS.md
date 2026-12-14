@@ -82,7 +82,7 @@ The Rows column lists the work items (next section) that built or used each deci
 | D83 | 12 Dec | The DomiRank port is distributed under CC BY 4.0, the licence of the code that DomiRank's authors archived on Zenodo (doi:10.5281/zenodo.8369910 and doi:10.5281/zenodo.10261657), with attribution; no separate permission is requested. Replaces D51. | 73 |
 | D86 | 12 Dec | The three trip groups of the accessibility decomposition are named W_k, X_k and Y_k. | — |
 | D88 | 13 Dec | Figs. 5 and 7 are drawn in the visual language of the other figures: Fig. 5 as grouped bars, Fig. 7 with wide translucent lines and the markers of Fig. 6; the values drawn are unchanged. | 55 |
-| D90 | 14 Dec | Release terms: the code is published at github.com/jack-watson/NEC_resilience as one release commit on top of the first revision's code and archived on Zenodo through GitHub; the software's author is J. R. Watson; the licence is GPL-3.0-only; the two File Exchange files keep their BSD-style licences. | 68, 73 |
+| D90 | 14 Dec | Release terms: the code is published at github.com/jack-watson/NEC_resilience as one release commit on top of the first revision's code and archived on Zenodo through GitHub; the software's author is J. R. Watson; the licence is GPL-3.0-only; the two File Exchange files keep their BSD-style licences. Version 2.0.0 was released on 14 Dec and is archived as doi:10.5281/zenodo.25207656. | 68, 73 |
 
 ## Work items (tracker rows)
 

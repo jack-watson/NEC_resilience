@@ -4,6 +4,15 @@ type: software
 title: "NEC_resilience: code and data for the analysis of rail resilience in the US Northeast Corridor megaregion"
 abstract: "MATLAB code and processed data of the article 'Megaregional rail transit planning reveals resilience tradeoffs between local and corridor-wide priorities' (second revision). Fifteen rail systems of the US Northeast Corridor are joined into one network of networks of 1,641 stations; each system's stations are ranked by six metrics through an isolated and a connected lens, and stress tests that remove and restore the stations in rank order score corridor and local performance. The release holds the analysis code, the station graphs and ridership tables, the frozen numbers that the article quotes and the code that draws its figures and tables."
 version: "2.0.0"
+doi: 10.5281/zenodo.25207656
+date-released: "2026-12-14"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25207656
+    description: "Version 2.0.0, archived on Zenodo"
+  - type: doi
+    value: 10.5281/zenodo.25207655
+    description: "All versions, archived on Zenodo; resolves to the latest"
 license: GPL-3.0-only
 repository-code: "https://github.com/jack-watson/NEC_resilience"
 authors:

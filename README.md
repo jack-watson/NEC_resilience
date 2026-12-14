@@ -1,5 +1,7 @@
 # NEC_resilience
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25207656.svg)](https://doi.org/10.5281/zenodo.25207656)
+
 MATLAB code and processed data for the analysis of rail resilience in the
 US Northeast Corridor megaregion. Fifteen rail systems (one intercity, eight
 commuter and six urban) are joined into one network of networks of 1,641
@@ -15,8 +17,9 @@ rail transit planning reveals resilience tradeoffs between local and
 corridor-wide priorities" by J. R. Watson, A. Mishra, S. Chatterjee and A.
 Ganguly, in revision at *Nature Communications*. `CITATION.cff` says how to
 cite the code and the article. Each release of this repository is archived
-on Zenodo; the archive's DOI is given on the repository's page and in the
-article's Code availability statement.
+on Zenodo. Version 2.0.0, the release of the second revision, is
+https://doi.org/10.5281/zenodo.25207656;
+https://doi.org/10.5281/zenodo.25207655 resolves to the latest version.
 
 ## Requirements
 
